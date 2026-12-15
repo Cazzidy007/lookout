@@ -35,6 +35,8 @@ GOOD = [
     ("nature", dict(title="Ballet of the Birds", overview="", strand="Nature", type="film")),
 ]
 SLOP = [
+    show("Country Music", "The history of country music across the 20th century.", ["Florentine Films"], ["PBS"], votes=60, score=8.4),
+    show("Our Planet: Behind the Scenes", "Filming wildlife in the jungle and ocean.", ["Silverback Films"], ["Netflix"], votes=60, score=8.4),
     # every one of these got through on the first live run
     show("Animal Park", "Ben and Kate help Longleat's keepers with their animals.", ["BBC"], ["BBC One"], season=27),
     show("Texas Parks and Wildlife", "Wildlife and nature in Texas.", [], ["PBS"], season=42),

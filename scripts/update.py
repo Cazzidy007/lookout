@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from rules import judge  # noqa: E402
+from rules import judge, mood_scores  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text("utf-8"))
@@ -64,7 +64,7 @@ ALSO_KNOWN = {"disney plus": "Disney+", "amazon prime video": "Prime Video", "am
               "britbox": "BritBox", "amc plus": "AMC+", "curiositystream": "Curiosity Stream", "nat geo": "National Geographic"}
 FREE = {"PBS", "Tubi", "Pluto TV", "Kanopy", "Hoopla", "The Roku Channel", "Plex", "YouTube"}
 # Live TV bundles carry every channel, and these others are not really US services.
-NOT_USEFUL = re.compile(r"philo|fubo|youtube tv|sling|directv|spectrum|mx player|tencent|ondemandkorea|justwatch", re.I)
+NOT_USEFUL = re.compile(r"google play|philo|fubo|youtube tv|sling|directv|spectrum|mx player|tencent|ondemandkorea|justwatch", re.I)
 STREAMER_SITES = ("netflix.com", "disneyplus.com", "tv.apple.com", "hulu.com", "pbs.org", "max.com", "hbomax.com", "amazon.com",
                   "primevideo.com", "peacocktv.com", "paramountplus.com", "curiositystream.com", "nationalgeographic.com",
                   "youtube.com", "plus.nasa.gov", "smithsonianchannel.com")
@@ -248,6 +248,13 @@ def in_window(date):
     return bool(date) and lo <= date <= hi
 
 
+def belongs(info, ep, mood):
+    """Older episodes join the library only when they are squarely on topic."""
+    if int(ep["air_date"][:4]) < info["since"] or mood not in info["moods"]:
+        return False
+    return mood == "nature" or mood_scores({"title": ep["name"], "overview": ep.get("overview", "")})[mood] >= 3
+
+
 def recent_on_pbs(date):
     return len(date) == 10 and (TODAY - dt.date.fromisoformat(date)).days <= PBS_FREE_DAYS
 
@@ -263,7 +270,7 @@ def pbs_link(strand, name, date):
 
 def stem(title):
     """'Evolution: First Steps' and 'Evolution, Part 2' both belong to 'evolution'."""
-    return plain(re.split(r":|,? \(?part (?:\d+|one|two|three|four|five|six)\b|,? \|", title, maxsplit=1, flags=re.I)[0])
+    return plain(re.split(r":|,? \(?part (?:\d+|one|two|three|four|five|six)\b| [-\u2013] ", title, maxsplit=1, flags=re.I)[0])
 
 
 def find_strands(years):
@@ -289,14 +296,15 @@ def find_strands(years):
                     first.update(type="series", episodes=first.get("episodes", 1) + 1)
                     first.pop("minutes", None)
                     if plain(first["title"]) != plain(f"{name} {ep['name']}"):
-                        first["title"] = f"{name}: {re.split(r':|,? [(]?[Pp]art | [|]', ep['name'])[0].strip(' |')}"
+                        first["title"] = f"{name}: {re.split(r':|,? [(]?[Pp]art | [-\u2013] ', ep['name'])[0].strip()}"
                     continue
-                ep["name"] = ep["name"].strip(" |")
+                # "Salvation | Katavi: Africa's Fallen Paradise" is one part of Katavi, and the longer half is the real title
+                ep["name"] = re.sub(r"^NOVA Wonders ", "", max((s.strip() for s in ep["name"].split("|")), key=len))
                 mood, reason = judge({"title": ep["name"], "overview": ep.get("overview", ""), "strand": name, "type": "film"})
                 e = {"id": f"ep-{ep['id']}", "title": f"{name}: {ep['name']}", "mood": mood, "date": ep["air_date"], "type": "film",
                      "maker": name, "strand": name, "stem": stem(ep["name"]), "hook": tidy(ep.get("overview")),
                      "where": on_pbs(ep["air_date"]), "link": pbs_link(name, ep["name"], ep["air_date"]), "landed": True, "why": reason,
-                     "fresh": in_window(ep["air_date"]) or (int(ep["air_date"][:4]) >= info["since"] and mood in info["moods"])}
+                     "fresh": in_window(ep["air_date"]) or belongs(info, ep, mood)}
                 if ep.get("runtime"):
                     e["minutes"] = ep["runtime"]
                 if ep.get("still_path"):
@@ -392,6 +400,9 @@ def match_curated(curated, episodes):
             print(f"  no match for {c['title']} ({year})")
             continue
         c["also"] = [f"{kind}-{d['id']}"]
+        name, found_year = d.get("name") or d.get("title") or "", (d.get("first_air_date") or d.get("release_date") or "")[:4]
+        if plain(name) != plain(c["title"]) or found_year != str(year):
+            print(f"  matched {c['title']} ({year}) to {name} ({found_year})")
         c.update(pictures(d))
         aired = c["date"] if len(c["date"]) == 10 else f"{year}-01-01"
         where, link, landed = where_to_watch(d, c["title"], aired)
@@ -489,6 +500,9 @@ def main():
         for e in new:
             if e["id"] in taken or e["id"] in have or (plain(e["title"]), e["date"][:4]) in names:
                 continue
+            if e.get("strand") and any(not o.get("strand") and plain(o["title"]) == plain(e["title"].split(": ", 1)[1])
+                                       and abs(int(o["date"][:4]) - int(e["date"][:4])) <= 1 for o in curated + new):
+                continue        # PBS showing a series that is already here under its own name
             have.add(e["id"])
             e.pop("fresh", None)
             e.pop("stem", None)
