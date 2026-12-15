@@ -43,6 +43,10 @@ History on Netflix doesn't count on its own, because it's too often actors in co
 
 To change its mind, edit the lists at the top of `scripts/rules.py`. To add a favorite of your own, add a line to `data/curated.json`.
 
+## Early news
+
+Databases can take weeks to pick up a new announcement. So once a week, a scheduled Claude task reads the news and adds well-sourced new titles to `data/curated.json`. `tests/test_curated.py` checks every entry, so a bad one can't reach the site.
+
 ## The full list
 
 Arrange it by year, studio, mood, length or A to Z, show one mood, search by title, studio or narrator, and tick off what you've seen. Once the daily check knows where most titles stream, an extra "Service" option appears, so you can see what's on the services you pay for.
