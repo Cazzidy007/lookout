@@ -144,13 +144,13 @@ def where_to_watch(d, title, date):
     """Returns (services, link, landed). landed means it can be watched in the US right now."""
     offers = ((d.get("watch/providers") or {}).get("results") or {}).get(REGION, {})
     found = {}
-    for group in ("free", "ads", "flatrate", "rent"):
+    for group in ("free", "ads", "flatrate", "rent", "buy"):
         for p in offers.get(group, []):
             if NOT_USEFUL.search(p["provider_name"]) and p["provider_name"].lower() != "youtube free":
                 continue
             name = service(p["provider_name"])
             free = name in FREE or (group in ("free", "ads") and name == "Prime Video")
-            found.setdefault(name, "rent" if group == "rent" else "free" if free else "sub")
+            found.setdefault(name, "rent" if group in ("rent", "buy") else "free" if free else "sub")
     if any(k != "rent" for k in found.values()):
         found = {n: k for n, k in found.items() if k != "rent"}
     if any(n in SERVICES for n in found):
@@ -380,7 +380,7 @@ def match_curated(curated, episodes):
 
 # ---------------------------------------------------------------- TVmaze, for titles TMDB has not heard of yet
 
-def find_on_tvmaze(episodes):
+def find_on_tvmaze(episodes, turned_away):
     """Reads TVmaze's list of everything scheduled to air. Best effort: if it's down, the check carries on without it."""
     try:
         req = urllib.request.Request(TVMAZE, headers={"User-Agent": "lookout"})
@@ -418,8 +418,9 @@ def find_on_tvmaze(episodes):
             e = {"id": key, "title": show["name"] + (f", season {ep['season']}" if ep.get("season", 1) > 1 else ""), "type": "series",
                  "maker": channel.get("name", ""), "hook": tidy(blurb),
                  "link": show["officialSite"] if direct(show.get("officialSite")) else justwatch(show["name"])}
-            picture = picture or None
-        if mood and e["hook"]:
+        if not mood:
+            turned_away.append((e["title"], reason))
+        elif e["hook"]:
             e.update(mood=mood, date=ep["airdate"], where=where, landed=False, why=f"{reason} (TVmaze)")
             if picture and picture.startswith("https://"):
                 e["image"] = picture
@@ -465,7 +466,7 @@ def main():
             e.pop("stem", None)
             found.append(e)
         # TVmaze fills the gaps, and whatever it found earlier stays until TMDB catches up
-        for e in find_on_tvmaze(episodes) + [t for t in saved if t["id"].startswith("tvm-")]:
+        for e in find_on_tvmaze(episodes, turned_away) + [t for t in saved if t["id"].startswith("tvm-")]:
             if e["id"] not in have and not any(same(e, t) for t in curated + found):
                 have.add(e["id"])
                 found.append(e)
@@ -486,7 +487,7 @@ def main():
 
     keep = ("id", "title", "mood", "date", "type", "episodes", "minutes", "maker", "voice", "hook", "where", "link", "image", "cover", "upcoming", "gone")
     site = {"checked": TODAY.isoformat(), "live": bool(KEY), "buttondown": CONFIG.get("buttondown_username", ""),
-            "titles": [{k: t[k] for k in keep if k in t} for t in titles]}
+            "titles": [{k: t[k] for k in keep if k in t} for t in titles if t.get("picked") or not t.get("gone")]}
     (ROOT / "site/data.js").write_text("window.LOOKOUT = " + json.dumps(site, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n", "utf-8")
     print(f"Wrote {len(titles)} titles")
 

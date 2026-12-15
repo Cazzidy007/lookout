@@ -120,7 +120,7 @@
     if (t.gone) return "Not on a US service right now.";
     if (!w.length) return "";
     if (ukOnly(t)) return `On ${list(w.map(x => x.name))}, not in the US yet.`;
-    return `${w.every(x => x.kind === "rent") ? "To rent on" : "On"} ${list(w.map(x => x.name))}.`;
+    return `${w.every(x => x.kind === "rent") ? "To rent or buy on" : "On"} ${list(w.map(x => x.name))}.`;
   }
   function show(mood, t, focus = true) {
     const band = $(`.band[data-mood=${mood}]`);
