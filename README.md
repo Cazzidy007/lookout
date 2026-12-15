@@ -27,7 +27,9 @@ To let other people subscribe, and to switch from plain GitHub emails to the des
 1. Add your API key as a repository secret named `BUTTONDOWN_API_KEY`.
 2. Put your username in `config.json` under `buttondown_username`. The signup popup, button and form appear on the site.
 3. Subscribe yourself. Alerts now go through Buttondown instead of GitHub.
-4. To see the design first, go to **Actions > Daily check > Run workflow**, tick the sample box, and look for a draft in Buttondown.
+4. To see the design first, go to **Actions > Daily check > Run workflow**, and tick the sample box. It lands in your own inbox and nobody else's.
+
+If Buttondown can't send an alert, or you aren't a confirmed subscriber, you still get it by GitHub.
 
 Addresses live in Buttondown, never in this repo. The popup waits until someone has looked at three picks or spent a while on the page, and a "no thanks" keeps it away for 60 days.
 

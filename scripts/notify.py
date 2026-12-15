@@ -15,6 +15,7 @@ import os
 import random
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -159,6 +160,7 @@ def from_the_library(titles, news):
 
 
 # ---- the designed email. Tables and inline styles, because that is what mail apps understand.
+# Buttondown restyles <p>, <h1> to <h6> and the color of every <a>, so text sits in <div>s and link text in its own <span>.
 
 NIGHT, CHALK, SUN, OXIDE, INK = "#1D2B7B", "#F7F5EE", "#F5B82E", "#A8421F", "#26305E"
 SANS = "Calibri,Carlito,'Segoe UI',Helvetica,Arial,sans-serif"
@@ -169,46 +171,45 @@ def h(s):
     return html.escape(s or "", quote=True)
 
 
-def a(url, text, style=""):
-    return f'<a href="{h(url)}" style="color:{NIGHT};{style}">{h(text)}</a>'
+def a(url, text, color=NIGHT):
+    return f'<a href="{h(url)}" style="text-decoration:none"><span style="color:{color};font-weight:bold;text-decoration:underline">{h(text)}</span></a>'
 
 
 def button(url, text, solid=True):
-    look = f"background:{NIGHT};color:{CHALK};" if solid else f"background:#FFFFFF;color:{NIGHT};"
-    return (f'<a href="{h(url)}" style="display:inline-block;{look}border:2px solid {NIGHT};border-radius:4px;padding:11px 18px;margin:0 8px 8px 0;'
-            f'font:bold 17px/20px {SANS};text-decoration:none">{h(text)}</a>')
+    back, ink = (NIGHT, CHALK) if solid else ("#FFFFFF", NIGHT)
+    return (f'<a href="{h(url)}" style="display:inline-block;background:{back};border:2px solid {NIGHT};border-radius:4px;padding:11px 18px;margin:0 8px 8px 0;'
+            f'font:bold 17px/20px {SANS};text-decoration:none"><span style="color:{ink};text-decoration:none">{h(text)}</span></a>')
+
+
+def text(words, font, color, gap=0, level=None):
+    role = f' role="heading" aria-level="{level}"' if level else ""
+    return f'<div{role} style="margin:0 0 {gap}px;font:{font};color:{color}">{words}</div>'
 
 
 def big(kind, t):
     extra = button(calendar_link(t), "Add to calendar", False) if kind == "soon" else ""
-    small = f'<p style="margin:0 0 14px;font:16px/23px {SANS};color:{INK}">{h(note(kind, t))}</p>' if note(kind, t) else ""
+    small = text(h(note(kind, t)), f"16px/23px {SANS}", INK, 14) if note(kind, t) else ""
     return (f'<tr><td style="padding:0 0 8px"><a href="{h(t["link"])}"><img src="{h(picture(t, 780))}" width="600" alt="{h(t["title"])}" '
-            f'style="display:block;width:100%;height:auto;border:0;background:{NIGHT}"></a></td></tr>'
-            f'<tr><td style="padding:14px 28px 26px"><p style="margin:0 0 6px;font:bold 17px/23px {SANS};color:{OXIDE}">{h(when_line(kind, t))}</p>'
-            f'<h1 style="margin:0 0 10px;font:normal 32px/36px {SERIF};color:{NIGHT}">{h(t["title"])}</h1>'
-            f'<p style="margin:0 0 10px;font:18px/27px {SANS};color:{INK}">{h(t.get("hook"))}</p>'
-            f'<p style="margin:0 0 18px;font:16px/23px {SANS};color:{INK}">{h(about(t))}</p>{small}'
-            f'{button(t["link"], watch(kind, t))}{extra}</td></tr>')
+            f'style="display:block;width:100%;height:auto;border:0;background:{NIGHT}"></a></td></tr><tr><td style="padding:14px 10px 26px">'
+            + text(h(when_line(kind, t)), f"bold 17px/23px {SANS}", OXIDE, 6) + text(h(t["title"]), f"normal 32px/36px {SERIF}", NIGHT, 10, 1)
+            + text(h(t.get("hook")), f"18px/27px {SANS}", INK, 10) + text(h(about(t)), f"16px/23px {SANS}", INK, 18)
+            + f'{small}{button(t["link"], watch(kind, t))}{extra}</td></tr>')
 
 
 def row(kind, t, lead=None):
-    links = a(t["link"], watch(kind, t), "font-weight:bold")
-    if kind == "soon":
-        links += " &nbsp; " + a(calendar_link(t), "Add to calendar", "font-weight:bold")
+    links = a(t["link"], watch(kind, t)) + (" &nbsp; " + a(calendar_link(t), "Add to calendar") if kind == "soon" else "")
     # Two blocks side by side on a computer, stacked on a phone, without needing media queries.
-    return (f'<tr><td style="padding:0 28px 24px;font-size:0"><div style="display:inline-block;vertical-align:top;width:100%;max-width:186px">'
+    return (f'<tr><td style="padding:0 10px 24px;font-size:0"><div style="display:inline-block;vertical-align:top;width:100%;max-width:184px">'
             f'<a href="{h(t["link"])}"><img src="{h(picture(t, 300))}" width="168" height="95" alt="" '
             f'style="display:block;width:168px;height:95px;object-fit:cover;border:0;margin:3px 0 10px;background:{NIGHT}"></a></div>'
-            f'<div style="display:inline-block;vertical-align:top;width:100%;max-width:356px">'
-            f'<p style="margin:0 0 2px;font:bold 15px/20px {SANS};color:{OXIDE}">{h(lead or when_line(kind, t))}</p>'
-            f'<h3 style="margin:0 0 4px;font:normal 20px/24px {SERIF};color:{NIGHT}">{h(t["title"])}</h3>'
-            f'<p style="margin:0 0 6px;font:16px/22px {SANS};color:{INK}">{h(t.get("hook"))} {h(note(kind, t))}</p>'
-            f'<p style="margin:0;font:16px/22px {SANS};color:{NIGHT}">{links}</p></div></td></tr>')
+            f'<div style="display:inline-block;vertical-align:top;width:100%;max-width:340px">'
+            + text(h(lead or when_line(kind, t)), f"bold 15px/20px {SANS}", OXIDE, 2) + text(h(t["title"]), f"normal 20px/24px {SERIF}", NIGHT, 4, 3)
+            + text(h(f'{t.get("hook") or ""} {note(kind, t)}'.strip()), f"16px/22px {SANS}", INK, 6) + text(links, f"16px/22px {SANS}", NIGHT) + '</div></td></tr>')
 
 
-def heading(text):
-    return (f'<tr><td style="padding:8px 28px 16px"><h2 style="margin:0;padding:18px 0 0;border-top:3px solid {SUN};font:normal 24px/28px {SERIF};color:{NIGHT}">'
-            f'{h(text)}</h2></td></tr>')
+def heading(words):
+    return (f'<tr><td style="padding:8px 10px 16px"><div role="heading" aria-level="2" style="margin:0;padding:18px 0 0;border-top:3px solid {SUN};'
+            f'font:normal 24px/28px {SERIF};color:{NIGHT}">{h(words)}</div></td></tr>')
 
 
 HEADS = {"out": "Also out now", "arrived": "Now streaming", "soon": "Coming up"}
@@ -231,9 +232,9 @@ def write_html(news, extra=None):
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;background:#FFFFFF">'
             f'<tr><td><a href="{HOME}"><img src="{SITE}/email-banner.png" width="600" alt="Lookout" style="display:block;width:100%;height:auto;border:0"></a></td></tr>'
             + "".join(rows) +
-            f'<tr><td style="padding:20px 28px 26px;background:{SUN};font:16px/23px {SANS};color:#2A1208">Not in the mood for these? '
-            f'<a href="{HOME}" style="color:#2A1208;font-weight:bold">Let Lookout pick one for you</a>, or see '
-            f'<a href="{SITE}/releases/" style="color:#2A1208;font-weight:bold">every upcoming release</a>.</td></tr></table>').replace("\n", " ")
+            f'<tr><td style="padding:20px 18px 24px;background:{SUN};font:16px/23px {SANS};color:#2A1208">Not in the mood for these? '
+            + a(HOME, "Let Lookout pick one for you", "#2A1208") + ", or see " + a(f"{SITE}/releases/", "every upcoming release", "#2A1208")
+            + ".</td></tr></table>").replace("\n", " ")
 
 
 # ---- the same news for a GitHub issue, which only allows simple formatting
@@ -255,24 +256,79 @@ def write_markdown(news, extra=None):
     return "\n\n".join(x for x in out if x)
 
 
-def post(url, body, headers):
-    req = urllib.request.Request(url, json.dumps(body).encode(), {"Content-Type": "application/json", "User-Agent": "lookout", **headers})
+def call(url, headers, body=None):
+    req = urllib.request.Request(url, None if body is None else json.dumps(body).encode(), {"Content-Type": "application/json", "User-Agent": "lookout", **headers})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        return json.loads(r.read() or b"{}")
+
+
+def buttondown(path, body=None):
+    key = os.environ["BUTTONDOWN_API_KEY"].strip()
+    return call(f"https://api.buttondown.com/v1/{path}", {"Authorization": f"Token {key}", "X-Buttondown-Live-Dangerously": "true"}, body)
+
+
+def my_address():
+    me = buttondown("accounts/me")["email_address"]
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::add-mask::{me}", flush=True)      # the logs are public: GitHub blanks this out everywhere
+    return me
+
+
+def on_the_list(address):
+    """True if this address is a confirmed subscriber."""
+    try:
+        who = buttondown("subscribers/" + urllib.parse.quote(address))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return False
+        raise
+    return (who.get("type") or who.get("subscriber_type")) not in ("unactivated", "unsubscribed", "undeliverable", "complained", "removed", "blocked")
+
+
+def trouble(email_id, tries=10, wait=30):
+    """Waits for Buttondown to send, and returns why the owner won't have received it, or None if all is well."""
+    status = ""
+    for n in range(tries):
+        status = buttondown(f"emails/{email_id}").get("status", "")
+        if status in ("sent", "in_flight", "throttled", "resending"):
+            return None if on_the_list(my_address()) else "you aren't a confirmed subscriber on Buttondown yet"
+        if status in ("errored", "paused", "draft", "deleted"):
+            break
+        if n < tries - 1:
+            time.sleep(wait)
+    return f"Buttondown hasn't sent it (its status is '{status}')"
+
+
+def send_to_list(title, news, extra, draft=False):
+    """Returns None if it went out, or a short reason if the owner needs a copy another way."""
+    # The comment tells Buttondown to pass our HTML through as it is.
+    body = "<!-- buttondown-editor-mode: plaintext -->" + write_html(news, extra)
+    made = buttondown("emails", {"subject": title, "body": body, "status": "draft" if draft else "about_to_send"})
+    if not draft:
+        return trouble(made["id"])
+    me = my_address()
+    buttondown(f"emails/{made['id']}/send-draft", {"recipients": [me]})
+    print("You're on the list, so real alerts will reach you." if on_the_list(me) else "Heads up: you aren't a confirmed subscriber yet, so alerts will come by GitHub until you are.")
+    return None
 
 
 def send(title, news, extra, draft=False):
     key, token, repo = (os.environ.get(k, "").strip() for k in ("BUTTONDOWN_API_KEY", "GITHUB_TOKEN", "GITHUB_REPOSITORY"))
+    why = None
     if key:
-        # The comment tells Buttondown to pass our HTML through as it is.
-        body = "<!-- buttondown-editor-mode: plaintext -->" + write_html(news, extra)
-        post("https://api.buttondown.com/v1/emails", {"subject": title, "body": body, "status": "draft" if draft else "about_to_send"},
-             {"Authorization": f"Token {key}", "X-Buttondown-Live-Dangerously": "true"})
-        return "Buttondown"
+        try:
+            why = send_to_list(title, news, extra, draft)
+        except (urllib.error.URLError, KeyError, TimeoutError) as e:
+            why = f"Buttondown answered with a problem ({getattr(e, 'code', type(e).__name__)})"
+        if not why:
+            return "Buttondown"
+        print(f"Sending a copy through GitHub too, because {why}.")
+        why = f"_This came by GitHub because {why}._"
     if token and repo:
         owner = repo.split("/")[0]
-        post(f"https://api.github.com/repos/{repo}/issues", {"title": title, "body": f"{write_markdown(news, extra)}\n\n@{owner}", "assignees": [owner]},
-             {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+        words = "\n\n".join(x for x in (write_markdown(news, extra), why, f"@{owner}") if x)
+        call(f"https://api.github.com/repos/{repo}/issues", {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+             {"title": title, "body": words, "assignees": [owner]})
         return "GitHub"
     return None
 
@@ -296,7 +352,7 @@ def main():
             print(write_markdown(news, extra))
         else:
             via = send("[Sample] " + subject(news), news, extra, draft=True)
-            print(f"Sample sent to {via}" + (" as a draft, so only you can see it." if via == "Buttondown" else "."))
+            print(f"Sample sent to {via}" + (". Only you get it." if via == "Buttondown" else "."))
         return
     path = ROOT / "data/alerts.json"
     state = json.loads(path.read_text("utf-8")) if path.exists() else {}
