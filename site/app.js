@@ -34,7 +34,7 @@
   // ---- choosing
   const isFree = t => (t.where || []).some(w => w.kind === "free");
   const ukOnly = t => t.where?.length > 0 && t.where.every(w => w.kind === "uk");
-  const outOfReach = t => t.gone || ukOnly(t);          // can't be watched in the US, so never picked for tonight
+  const outOfReach = ukOnly;          // can't be watched in the US yet, so never picked for tonight
   const pool = mood => data.titles.filter(t => t.mood === mood && isOut(t) && !outOfReach(t) && !seen.has(t.id));
   function choose(mood) {
     let options = pool(mood);
@@ -44,7 +44,7 @@
     if (shown.length >= options.length) shown = shown.slice(-1);          // been through them all, start over
     const left = options.filter(t => !shown.includes(t.id));
     const from = left.length ? left : options;
-    const weights = from.map(t => isFresh(t) ? 4 : 1);                     // lean towards new ones
+    const weights = from.map(t => isFresh(t) ? 4 : t.picked ? 2 : 1);      // lean towards new ones, then the hand-picked
     let r = Math.random() * weights.reduce((a, b) => a + b, 0);
     const pick = from.find((_, i) => (r -= weights[i]) < 0) || from[0];
     recent[mood] = [...shown, pick.id];
@@ -117,9 +117,9 @@
   }
   function whereLine(t) {
     const w = t.where || [];
-    if (t.gone) return "Not on a US service right now.";
     if (!w.length) return "";
     if (ukOnly(t)) return `On ${list(w.map(x => x.name))}, not in the US yet.`;
+    if (w.length === 1 && w[0].name === "PBS" && w[0].kind === "sub") return "On PBS, where older episodes may need a station membership.";
     return `${w.every(x => x.kind === "rent") ? "To rent or buy on" : "On"} ${list(w.map(x => x.name))}.`;
   }
   function show(mood, t, focus = true) {
