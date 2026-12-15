@@ -291,6 +291,8 @@ def find_strands(years):
             for ep in get(f"/tv/{show['id']}/season/{season['season_number']}").get("episodes", []):
                 if not ep.get("air_date"):
                     continue
+                # "Salvation | Katavi: Africa's Fallen Paradise" is one part of Katavi, and the longer half is the real title
+                ep["name"] = re.sub(r"^NOVA Wonders ", "", max((s.strip() for s in ep["name"].split("|")), key=len))
                 first = parts.get(stem(ep["name"]))
                 if first:
                     first.update(type="series", episodes=first.get("episodes", 1) + 1)
@@ -298,8 +300,6 @@ def find_strands(years):
                     if plain(first["title"]) != plain(f"{name} {ep['name']}"):
                         first["title"] = f"{name}: {re.split(r':|,? [(]?[Pp]art | [-\u2013] ', ep['name'])[0].strip()}"
                     continue
-                # "Salvation | Katavi: Africa's Fallen Paradise" is one part of Katavi, and the longer half is the real title
-                ep["name"] = re.sub(r"^NOVA Wonders ", "", max((s.strip() for s in ep["name"].split("|")), key=len))
                 mood, reason = judge({"title": ep["name"], "overview": ep.get("overview", ""), "strand": name, "type": "film"})
                 e = {"id": f"ep-{ep['id']}", "title": f"{name}: {ep['name']}", "mood": mood, "date": ep["air_date"], "type": "film",
                      "maker": name, "strand": name, "stem": stem(ep["name"]), "hook": tidy(ep.get("overview")),
