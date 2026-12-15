@@ -43,6 +43,10 @@ History on Netflix doesn't count on its own, because it's too often actors in co
 
 To change its mind, edit the lists at the top of `scripts/rules.py`. To add a favorite of your own, add a line to `data/curated.json`.
 
+## The library
+
+It grows in three ways: hand-picked titles in `data/curated.json`, every new release that gets past the rules, and a daily sweep of the best studios' back catalogs that keeps only what viewers rate highly. Anything that can't be watched in the US is left off the site until it can.
+
 ## Early news
 
 Databases can take weeks to pick up a new announcement. So once a week, a scheduled Claude task reads the news and adds well-sourced new titles to `data/curated.json`. `tests/test_curated.py` checks every entry, so a bad one can't reach the site.

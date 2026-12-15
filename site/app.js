@@ -34,7 +34,7 @@
   // ---- choosing
   const isFree = t => (t.where || []).some(w => w.kind === "free");
   const ukOnly = t => t.where?.length > 0 && t.where.every(w => w.kind === "uk");
-  const outOfReach = t => t.gone || ukOnly(t);          // can't be watched in the US, so never picked for tonight
+  const outOfReach = ukOnly;          // can't be watched in the US yet, so never picked for tonight
   const pool = mood => data.titles.filter(t => t.mood === mood && isOut(t) && !outOfReach(t) && !seen.has(t.id));
   function choose(mood) {
     let options = pool(mood);
@@ -44,7 +44,7 @@
     if (shown.length >= options.length) shown = shown.slice(-1);          // been through them all, start over
     const left = options.filter(t => !shown.includes(t.id));
     const from = left.length ? left : options;
-    const weights = from.map(t => isFresh(t) ? 4 : 1);                     // lean towards new ones
+    const weights = from.map(t => isFresh(t) ? 4 : t.picked ? 2 : 1);      // lean towards new ones, then the hand-picked
     let r = Math.random() * weights.reduce((a, b) => a + b, 0);
     const pick = from.find((_, i) => (r -= weights[i]) < 0) || from[0];
     recent[mood] = [...shown, pick.id];
@@ -53,15 +53,12 @@
   }
 
   // ---- cards
-  // The drawing is always there. A photo, when there is one, sits on top of it.
+  // A photo when there is one, otherwise (or if it fails to load) the drawing.
   function picture(t, className) {
     const box = el("span", { className });
-    box.innerHTML = COVERS(t);
-    if (t.image) {
-      const img = el("img", { alt: "", src: t.image, loading: "lazy" });
-      img.onerror = () => img.remove();
-      box.append(img);
-    }
+    const drawing = () => { box.innerHTML = COVERS(t); };
+    if (t.image) box.append(el("img", { alt: "", src: t.image.replace("/w1280/", className === "still" ? "/w1280/" : "/w780/"), loading: "lazy", onerror: drawing }));
+    else drawing();
     return box;
   }
   function card(t, { tag, small, when, blurb, go }) {
@@ -117,9 +114,9 @@
   }
   function whereLine(t) {
     const w = t.where || [];
-    if (t.gone) return "Not on a US service right now.";
     if (!w.length) return "";
     if (ukOnly(t)) return `On ${list(w.map(x => x.name))}, not in the US yet.`;
+    if (w.length === 1 && w[0].name === "PBS" && w[0].kind === "sub") return "On PBS, where older episodes may need a station membership.";
     return `${w.every(x => x.kind === "rent") ? "To rent or buy on" : "On"} ${list(w.map(x => x.name))}.`;
   }
   function show(mood, t, focus = true) {
@@ -267,17 +264,17 @@
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
   // Makers are written many ways ("BBC Studios", "Natural History Unit"). Whoever is named first gets the credit.
-  const studios = [["BBC", /\bbbc\b|natural history unit/i], ["PBS", /\bpbs\b|\bnova\b|secrets of the dead|\bwgbh\b|\bgbh\b|\bwnet\b/i],
+  const studios = [["BBC", /\bbbc\b|natural history unit/i], ["PBS", /\bpbs\b|^nature$|\bnova\b|secrets of the dead|\bwgbh\b|\bgbh\b|\bwnet\b/i],
     ["National Geographic", /national geographic/i], ["Silverback Films", /silverback/i], ["Cosmos Studios", /cosmos studios|carl sagan/i],
     ["Lion Television", /lion (tv|television)/i], ["Plimsoll", /plimsoll/i], ["Ken Burns", /florentine/i], ["Werner Herzog", /herzog/i],
     ["NASA", /\bnasa\b/i], ["Smithsonian", /smithsonian/i]];
-  const studio = t => studios.map(([name, rx]) => [name, t.maker.search(rx)]).filter(s => s[1] >= 0).sort((a, b) => a[1] - b[1])[0]?.[0] || "Everyone else";
+  const studio = t => studios.map(([name, rx]) => [name, t.maker.search(rx)]).filter(s => s[1] >= 0).sort((a, b) => a[1] - b[1])[0]?.[0] || t.maker.split(/ (?:and|for) /)[0];
   const length = t => t.type !== "series" ? 0 : t.episodes && t.episodes <= 6 ? 1 : 2;
   const service = t => outOfReach(t) ? "Not in the US" : t.where?.[0]?.name || "Look it up";
 
   // Each way to arrange the list: how to name a title's group, and the order the groups go in.
   const ways = {
-    Year: { group: t => `${Math.floor(year(t) / 10) * 10}s`, order: (a, b) => b.name.localeCompare(a.name) },
+    Year: { group: t => year(t) >= 2020 ? `${year(t)}` : `${Math.floor(year(t) / 10) * 10}s`, order: (a, b) => b.name.localeCompare(a.name) },
     Studio: { group: studio, rest: "Everyone else", min: 3 },
     Mood: { group: t => names[t.mood], order: (a, b) => Object.values(names).indexOf(a.name) - Object.values(names).indexOf(b.name) },
     Length: { group: t => ["One sitting", "A few evenings", "A long haul"][length(t)], note: ["Films and single episodes", "Series of up to 6 episodes", "7 episodes or more"],
@@ -288,7 +285,13 @@
   // Grouping by service is only useful once the daily check has filled in where most things stream.
   if (ready.filter(t => t.where?.length).length > ready.length * .6) ways.Service = { group: service, rest: "Look it up", min: 2, last: "Not in the US" };
 
-  const heat = [["#5A1D17"], ["#78291C"], ["#963A24"], ["#B24A2C"], ["#CB5630"], ["#F5B82E", "#2A1208"]];
+  const heat = ["#5A1D17", "#78291C", "#963A24", "#B24A2C", "#CB5630", "#E8912F", "#F5B82E"];
+  // Any number of layers, evenly spread from cool rock to the molten core.
+  function depth(i, n) {
+    const at = (n < 2 ? 0 : i / (n - 1)) * (heat.length - 1), low = Math.min(Math.floor(at), heat.length - 2), mix = at - low;
+    const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)), [a, b] = [rgb(heat[low]), rgb(heat[low + 1])];
+    return [`rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * mix)).join(" ")})`, at > 4.5 ? "#2A1208" : "#F7F5EE"];
+  }
   const moodGround = { Space: ["#1D2B7B"], Nature: ["#BFE3E0", "#1D2B7B"], History: ["#963A24"] };
   let by = ways[store.get("arrange", "Year")] ? store.get("arrange", "Year") : "Year";
   let only = "", wanted = "", hideSeen = store.get("hide", false);
@@ -346,7 +349,7 @@
   function drawList() {
     const way = ways[by], all = groups();
     $("#layers").replaceChildren(...all.map((g, i) => {
-      const [ground, ink = "#F7F5EE"] = by === "Mood" ? moodGround[g.name] : heat[all.length < 2 ? 1 : Math.round(i * (heat.length - 1) / (all.length - 1))];
+      const [ground, ink = "#F7F5EE"] = by === "Mood" ? moodGround[g.name] : depth(i, all.length);
       const note = way.note ? way.note[length(g.items[0])] + ". " : "";
       const n = el("section", { className: "layer" + (by === "Mood" ? "" : " soil") },
         el("ul", { className: "tiles" + (g.items.length > 1 && g.items.length < 5 ? " few" : "") },

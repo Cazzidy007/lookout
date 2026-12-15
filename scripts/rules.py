@@ -36,6 +36,13 @@ PEDIGREE = r"attenborough|(makers|creators|team|producers) (of|behind) (our plan
 BLOCKED_GENRES = {"crime", "reality", "talk", "news", "music", "kids", "soap", "comedy", "drama", "romance", "horror",
                   "tv movie"}
 
+# Titles that pass every rule but still don't belong. Add a line here to ban one for good.
+NEVER = {
+    "country music", "benjamin franklin", "the roosevelts: an intimate history", "caligula with mary beard",      # about people
+    "nightmares of nature", "underdogs", "welcome to earth",                                                     # gimmicks and celebrity hosts
+    "ancient rome: the rise and fall of an empire", "crusades: crescent & the cross",                            # actors in costume
+}
+
 BLOCKED = [
     # not actual history
     r"ancient aliens?", r"ancient apocalypse", r"ancient astronauts?", r"ufos?\b", r"uaps?\b", r"alien (abduction|invasion|visit)",
@@ -50,7 +57,7 @@ BLOCKED = [
     r"biograph", r"celebrit", r"life and career", r"intimate portrait", r"rapper", r"pop star", r"rock band", r"singers?\b",
     r"musicians?\b", r"influencers?\b", r"comedians?\b", r"hollywood",
     # reality and job shows
-    r"hip.?hop", r"gold (rush|miner|mining)", r"survivalists?", r"off the grid", r"bush people", r"veterinar", r"vets?\b", r"zookeepers?",
+    r"hip.?hop", r"behind the scenes", r"(the )?making of", r"gold (rush|miner|mining)", r"survivalists?", r"off the grid", r"bush people", r"veterinar", r"vets?\b", r"zookeepers?",
     r"commercial fish", r"crab fish", r"truckers?\b", r"storage (wars|unit|locker)", r"pawn (shop|star)", r"treasure hunters?",
     r"zoos?\b", r"safari park", r"keepers?\b", r"home renovation", r"dating (show|app|series)", r"contestants?", r"competition series",
     # played for laughs, or for children
@@ -105,6 +112,8 @@ def judge(item):
     """Returns (mood or None, reason)."""
     genres = {g.lower() for g in item.get("genres", [])}
     strand = item.get("strand")
+    if item.get("title", "").lower() in NEVER:
+        return None, "on the never list"
     if not strand and "documentary" not in genres:
         return None, "not a documentary"
     text = " | ".join([item.get("title", ""), item.get("overview", ""), *item.get("keywords", [])])

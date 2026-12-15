@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from rules import judge  # noqa: E402
+from rules import judge, mood_scores  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config.json").read_text("utf-8"))
@@ -37,14 +37,20 @@ OLD = 400                       # after this many days, the channel it first air
 
 # Long-running series where every episode is its own documentary.
 STRANDS = {
-    "NOVA": {"year": 1974, "link": "https://www.pbs.org/wgbh/nova/"},
-    "Nature": {"year": 1982, "link": "https://www.pbs.org/wnet/nature/"},
-    "Secrets of the Dead": {"year": 2000, "link": "https://www.pbs.org/show/secrets-of-the-dead/"},
-}
+    "NOVA": {"year": 1974, "link": "https://www.pbs.org/wgbh/nova/", "since": 2016, "moods": {"space", "history"}},
+    "Nature": {"year": 1982, "link": "https://www.pbs.org/wnet/nature/", "since": 2023, "moods": {"nature"}},
+    "Secrets of the Dead": {"year": 2000, "link": "https://www.pbs.org/show/secrets-of-the-dead/", "since": 2021, "moods": {"history"}},
+}   # since and moods: how far back, and for which moods, older episodes join the library
+PBS_FREE_DAYS = 90      # new PBS episodes stream free for a while, then often need a station membership
 # The best makers get their own search, so a quiet release of theirs is never lost in the crowd.
 MAKERS = ["BBC Studios Natural History Unit", "BBC Studios", "Silverback Films", "National Geographic", "Plimsoll Productions",
           "Wildstar Films", "Humble Bee Films", "Offspring Films", "Terra Mater", "Lion Television", "Lion TV", "Blink Films",
           "Windfall Films", "Pioneer Productions", "Cosmos Studios", "Florentine Films", "Maya Vision", "Atlantic Productions"]
+# Studios whose whole back catalog is worth a look, as long as viewers agree.
+BACK_CATALOG = ["BBC Studios Natural History Unit", "BBC Natural History Unit", "Silverback Films", "Plimsoll Productions", "Wildstar Films",
+                "Humble Bee Films", "Offspring Films", "Red Rock Films", "Wild Space Productions", "Terra Mater", "Cosmos Studios",
+                "Florentine Films", "Maya Vision", "Lion Television", "Lion TV", "IMAX"]
+BIG_CHANNELS = "4|332|14|43|213|2552|2739"      # BBC One, BBC Two, PBS, Nat Geo, Netflix, Apple TV, Disney+
 UK_ONLY = {"bbc one", "bbc two", "bbc three", "bbc four", "bbc iplayer", "itv1", "itv", "channel 4", "channel 5", "5", "sky nature",
            "sky documentaries", "sky history", "more4"}
 # One name per service, best known first. Anything not listed only shows when nothing better carries the title.
@@ -58,7 +64,7 @@ ALSO_KNOWN = {"disney plus": "Disney+", "amazon prime video": "Prime Video", "am
               "britbox": "BritBox", "amc plus": "AMC+", "curiositystream": "Curiosity Stream", "nat geo": "National Geographic"}
 FREE = {"PBS", "Tubi", "Pluto TV", "Kanopy", "Hoopla", "The Roku Channel", "Plex", "YouTube"}
 # Live TV bundles carry every channel, and these others are not really US services.
-NOT_USEFUL = re.compile(r"philo|fubo|youtube tv|sling|directv|spectrum|mx player|tencent|ondemandkorea|justwatch", re.I)
+NOT_USEFUL = re.compile(r"google play|philo|fubo|youtube tv|sling|directv|spectrum|mx player|tencent|ondemandkorea|justwatch", re.I)
 STREAMER_SITES = ("netflix.com", "disneyplus.com", "tv.apple.com", "hulu.com", "pbs.org", "max.com", "hbomax.com", "amazon.com",
                   "primevideo.com", "peacocktv.com", "paramountplus.com", "curiositystream.com", "nationalgeographic.com",
                   "youtube.com", "plus.nasa.gov", "smithsonianchannel.com")
@@ -102,9 +108,9 @@ def discover(kind, pages, **params):
     return ids
 
 
-def maker_ids():
+def maker_ids(makers):
     ids = set()
-    for name in MAKERS:
+    for name in makers:
         ids |= {c["id"] for c in get("/search/company", query=name).get("results", []) if plain(c["name"]).startswith(plain(name))}
     return "|".join(str(i) for i in sorted(ids)[:80])
 
@@ -242,9 +248,29 @@ def in_window(date):
     return bool(date) and lo <= date <= hi
 
 
+def belongs(info, ep, mood):
+    """Older episodes join the library only when they are squarely on topic."""
+    if int(ep["air_date"][:4]) < info["since"] or mood not in info["moods"]:
+        return False
+    return mood == "nature" or mood_scores({"title": ep["name"], "overview": ep.get("overview", "")})[mood] >= 3
+
+
+def recent_on_pbs(date):
+    return len(date) == 10 and (TODAY - dt.date.fromisoformat(date)).days <= PBS_FREE_DAYS
+
+
+def on_pbs(date):
+    return [{"name": "PBS", "kind": "free" if recent_on_pbs(date) else "sub"}]
+
+
+def pbs_link(strand, name, date):
+    """New episodes are on the show's front page. For older ones, searching PBS is the quickest way there."""
+    return STRANDS[strand]["link"] if recent_on_pbs(date) else "https://www.pbs.org/search/?" + urllib.parse.urlencode({"q": f"{strand} {name}"})
+
+
 def stem(title):
     """'Evolution: First Steps' and 'Evolution, Part 2' both belong to 'evolution'."""
-    return plain(re.split(r":|,? \(?part (?:\d+|one|two|three|four|five|six)\b|,? \|", title, maxsplit=1, flags=re.I)[0])
+    return plain(re.split(r":|,? \(?part (?:\d+|one|two|three|four|five|six)\b| [-\u2013] ", title, maxsplit=1, flags=re.I)[0])
 
 
 def find_strands(years):
@@ -259,7 +285,8 @@ def find_strands(years):
             continue
         show = details("tv", hits[0]["id"])
         seasons = [s for s in show.get("seasons", []) if s["season_number"] > 0]
-        for season in [s for s in seasons if s in seasons[-3:] or int((s.get("air_date") or "0")[:4]) in years]:
+        for season in [s for s in seasons if s in seasons[-3:] or int((s.get("air_date") or "0")[:4]) in years
+                       or int((s.get("air_date") or "0")[:4]) >= info["since"]]:
             parts = {}
             for ep in get(f"/tv/{show['id']}/season/{season['season_number']}").get("episodes", []):
                 if not ep.get("air_date"):
@@ -269,14 +296,15 @@ def find_strands(years):
                     first.update(type="series", episodes=first.get("episodes", 1) + 1)
                     first.pop("minutes", None)
                     if plain(first["title"]) != plain(f"{name} {ep['name']}"):
-                        first["title"] = f"{name}: {re.split(r':|,? [(]?[Pp]art | [|]', ep['name'])[0].strip(' |')}"
+                        first["title"] = f"{name}: {re.split(r':|,? [(]?[Pp]art | [-\u2013] ', ep['name'])[0].strip()}"
                     continue
-                ep["name"] = ep["name"].strip(" |")
+                # "Salvation | Katavi: Africa's Fallen Paradise" is one part of Katavi, and the longer half is the real title
+                ep["name"] = re.sub(r"^NOVA Wonders ", "", max((s.strip() for s in ep["name"].split("|")), key=len))
                 mood, reason = judge({"title": ep["name"], "overview": ep.get("overview", ""), "strand": name, "type": "film"})
                 e = {"id": f"ep-{ep['id']}", "title": f"{name}: {ep['name']}", "mood": mood, "date": ep["air_date"], "type": "film",
                      "maker": name, "strand": name, "stem": stem(ep["name"]), "hook": tidy(ep.get("overview")),
-                     "where": [{"name": "PBS", "kind": "free"}], "link": info["link"], "landed": True, "why": reason,
-                     "fresh": in_window(ep["air_date"])}
+                     "where": on_pbs(ep["air_date"]), "link": pbs_link(name, ep["name"], ep["air_date"]), "landed": True, "why": reason,
+                     "fresh": in_window(ep["air_date"]) or belongs(info, ep, mood)}
                 if ep.get("runtime"):
                     e["minutes"] = ep["runtime"]
                 if ep.get("still_path"):
@@ -290,13 +318,19 @@ def find_new(known_ids):
     lo, hi = window()
     span = {"first_air_date.gte": lo, "first_air_date.lte": hi}
     film_span = {"primary_release_date.gte": lo, "primary_release_date.lte": hi}
-    makers = maker_ids()
+    makers = maker_ids(MAKERS)
     tv = set(discover("tv", TV_PAGES, sort_by="popularity.desc", **span))
     returning = set(discover("tv", TV_PAGES, sort_by="popularity.desc", **{"air_date.gte": lo, "air_date.lte": hi})) - tv
     film = set(discover("movie", FILM_PAGES, sort_by="popularity.desc", **film_span))
     if makers:
         tv |= set(discover("tv", TV_PAGES, with_companies=makers, **span))
         film |= set(discover("movie", FILM_PAGES, with_companies=makers, **film_span))
+    # older titles for the library: only what viewers have already rated well
+    old = maker_ids(BACK_CATALOG)
+    for kind, pile in (("tv", tv), ("movie", film)):
+        if old:
+            pile |= set(discover(kind, 15, with_companies=old, sort_by="vote_average.desc", **{"vote_average.gte": 7.2, "vote_count.gte": 8}))
+    tv |= set(discover("tv", 15, with_networks=BIG_CHANNELS, sort_by="vote_average.desc", **{"vote_average.gte": 7.6, "vote_count.gte": 25}))
     tv |= {int(i.split("-")[1]) for i in known_ids if re.fullmatch(r"tv-\d+", i)}
     film |= {int(i.split("-")[1]) for i in known_ids if re.fullmatch(r"movie-\d+", i)}
     print(f"  looking at {len(tv)} series, {len(returning)} returning series and {len(film)} films")
@@ -356,6 +390,8 @@ def match_curated(curated, episodes):
                     if "minutes" in e and c["type"] == "film":
                         c["minutes"] = e["minutes"]
             c["landed"] = True
+            if not recent_on_pbs(c["date"]):
+                c["where"], c["link"] = on_pbs(c["date"]), pbs_link(c["strand"], c["title"].split(": ", 1)[1], c["date"])
             continue
         year = int(c["date"][:4])
         kind, tmdb_id = c.pop("tmdb").split("-") if c.get("tmdb") else look_up(c, year)
@@ -364,6 +400,9 @@ def match_curated(curated, episodes):
             print(f"  no match for {c['title']} ({year})")
             continue
         c["also"] = [f"{kind}-{d['id']}"]
+        name, found_year = d.get("name") or d.get("title") or "", (d.get("first_air_date") or d.get("release_date") or "")[:4]
+        if plain(name) != plain(c["title"]) or found_year != str(year):
+            print(f"  matched {c['title']} ({year}) to {name} ({found_year})")
         c.update(pictures(d))
         aired = c["date"] if len(c["date"]) == 10 else f"{year}-01-01"
         where, link, landed = where_to_watch(d, c["title"], aired)
@@ -461,6 +500,9 @@ def main():
         for e in new:
             if e["id"] in taken or e["id"] in have or (plain(e["title"]), e["date"][:4]) in names:
                 continue
+            if e.get("strand") and any(not o.get("strand") and plain(o["title"]) == plain(e["title"].split(": ", 1)[1])
+                                       and abs(int(o["date"][:4]) - int(e["date"][:4])) <= 1 for o in curated + new):
+                continue        # PBS showing a series that is already here under its own name
             have.add(e["id"])
             e.pop("fresh", None)
             e.pop("stem", None)
@@ -471,7 +513,8 @@ def main():
                 have.add(e["id"])
                 found.append(e)
         # episodes that have scrolled out of the last few seasons stay in the library
-        found += [t for t in saved if t["id"].startswith("ep-") and t["id"] not in have and t["id"] not in taken]
+        today = {e["id"] for e in episodes}
+        found += [t for t in saved if t["id"].startswith("ep-") and t["id"] not in have | taken | today]
         print(f"  kept {len(found)}, turned away {len(turned_away)}")
         log = ROOT / "data/turned-away.txt"
         log.write_text("Titles the rules kept out on the last check, and why.\n\n" +
@@ -485,9 +528,9 @@ def main():
     titles.sort(key=lambda t: (t["date"], t["title"]), reverse=True)
     saved_path.write_text("[\n" + ",\n".join(" " + json.dumps(t, ensure_ascii=False) for t in titles) + "\n]\n", "utf-8")
 
-    keep = ("id", "title", "mood", "date", "type", "episodes", "minutes", "maker", "voice", "hook", "where", "link", "image", "cover", "upcoming", "gone")
+    keep = ("id", "title", "mood", "date", "type", "episodes", "minutes", "maker", "voice", "hook", "where", "link", "image", "cover", "upcoming", "picked")
     site = {"checked": TODAY.isoformat(), "live": bool(KEY), "buttondown": CONFIG.get("buttondown_username", ""),
-            "titles": [{k: t[k] for k in keep if k in t} for t in titles if t.get("picked") or not t.get("gone")]}
+            "titles": [{k: t[k] for k in keep if k in t} for t in titles if not t.get("gone")]}
     (ROOT / "site/data.js").write_text("window.LOOKOUT = " + json.dumps(site, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n", "utf-8")
     print(f"Wrote {len(titles)} titles")
 
