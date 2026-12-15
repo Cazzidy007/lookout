@@ -20,6 +20,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from pages import write_pages  # noqa: E402
 from rules import judge, mood_scores  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -534,6 +535,7 @@ def main():
     site = {"checked": TODAY.isoformat(), "live": bool(KEY), "buttondown": CONFIG.get("buttondown_username", ""),
             "titles": [{k: t[k] for k in keep if k in t} for t in titles if not t.get("gone")]}
     (ROOT / "site/data.js").write_text("window.LOOKOUT = " + json.dumps(site, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n", "utf-8")
+    write_pages(titles, TODAY)
     print(f"Wrote {len(titles)} titles")
 
 

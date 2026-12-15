@@ -6,6 +6,16 @@
 <title>Lookout: nature, space and history documentaries worth your evening</title>
 <meta name="description" content="Pick a mood, get one great documentary. New ones are announced before they come out.">
 <meta name="theme-color" content="#1D2B7B">
+<link rel="canonical" href="https://cazzidy007.github.io/lookout/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lookout">
+<meta property="og:title" content="Lookout: what documentary should I watch tonight?">
+<meta property="og:description" content="Pick space, nature or history and get one great documentary, with where to watch it.">
+<meta property="og:url" content="https://cazzidy007.github.io/lookout/">
+<meta property="og:image" content="https://cazzidy007.github.io/lookout/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231D2B7B' d='M0 0h32v12H0z'/%3E%3Cpath fill='%23BFE3E0' d='M0 11h32v10H0z'/%3E%3Cpath fill='%23B24A2C' d='M0 21h32v11H0z'/%3E%3Ccircle cx='21' cy='15' r='6' fill='%23F5B82E'/%3E%3Cpath fill='%231E6B4F' d='M0 19q16-4 32 0v4H0z'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -16,6 +26,7 @@
   <p class="ask">Where are you looking tonight?</p>
   <a class="next" id="next" href="#coming" hidden></a>
   <a class="full" href="#all">Full list</a>
+  <button type="button" class="full" id="email-me" hidden>Email me new ones</button>
 </header>
 
 <main>
@@ -81,6 +92,7 @@
   <section class="shelf" id="coming">
     <div class="head"><h2>Coming up</h2></div>
     <div class="cards" id="soon"></div>
+    <p class="under-row"><a href="releases/">See every date</a> <a href="webcal://cazzidy007.github.io/lookout/calendar.ics">Add them to my calendar</a></p>
   </section>
   <section class="shelf">
     <div class="head"><h2>Recently out</h2></div>
@@ -118,6 +130,20 @@
   </footer>
 </div>
 </main>
+
+<aside class="invite" id="invite" role="dialog" aria-labelledby="invite-title" hidden>
+  <button type="button" class="close" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+  <div class="scene"></div>
+  <div class="words">
+    <h2 id="invite-title">Want the heads up too?</h2>
+    <p class="why">I built this so I'd stop missing the good ones. You can get the same email I do: one when something great gets a release date, and one the day it's out.</p>
+    <form method="post" target="_blank">
+      <label for="invite-email">Your email</label>
+      <div class="field"><input id="invite-email" name="email" type="email" autocomplete="email" required><input type="hidden" name="embed" value="1"><button type="submit">Send it to me</button></div>
+    </form>
+    <p class="fine">Free, no ads, and you can leave with one click.</p>
+  </div>
+</aside>
 
 <noscript><p style="padding:2rem">Lookout needs JavaScript to choose a documentary for you.</p></noscript>
 <script src="data.js"></script>

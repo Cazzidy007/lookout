@@ -35,6 +35,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; lett
 .ask { margin-right: auto; padding-left: .25rem; position: relative; top: .12rem; }
 .next { text-align: right; line-height: 1.2; }
 .full { white-space: nowrap; }
+#email-me { background: var(--marigold); color: #2A1208; border: 0; border-radius: 4px; padding: .5rem .85rem .55rem; font-weight: 700; }
+.mark { font-family: var(--display); font-size: 1.75rem; }
+.mark a { text-decoration: none; }
 
 /* ---- the three moods, stacked the way the world is ---- */
 .stage { min-height: calc(100vh - var(--top)); min-height: calc(100svh - var(--top)); display: flex; flex-direction: column; }
@@ -184,6 +187,44 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; lett
 .signup :focus-visible { outline-color: #2A1208; }
 
 /* ---- the full list: each group is a layer of ground, and it gets hotter the deeper you go ---- */
+.under-row { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: 1.1rem; }
+
+/* ---- the invitation: a card in the corner, never a wall ---- */
+.invite { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: min(25.5rem, calc(100vw - 2rem)); background: var(--chalk); color: var(--night); border-radius: 6px; overflow: hidden;
+  box-shadow: 0 1rem 3rem rgb(20 4 2 / .5); animation: rise .5s cubic-bezier(.3, .9, .25, 1); }
+.invite[hidden] { display: none; }
+@keyframes rise { from { transform: translateY(2rem); opacity: 0; } }
+.invite .scene { height: 8.5rem; overflow: hidden; }
+.invite .scene svg { display: block; width: 100%; height: 100%; }
+.invite .words { padding: 1.1rem 1.3rem 1.2rem; }
+.invite h2 { font-size: 1.75rem; }
+.invite .why { margin: .55rem 0 .9rem; line-height: 1.38; }
+.invite label { font-weight: 700; }
+.field input[type="email"] { color: #2A1208; }
+.invite .field button { background: var(--night); border-color: var(--night); }
+.invite .field input[type="email"] { border-color: var(--night); background: #fff; color: var(--night); }
+.invite .fine { margin-top: .6rem; font-size: 1rem; }
+.invite .done { font-weight: 700; }
+.invite .close { position: absolute; top: .6rem; right: .6rem; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; background: var(--chalk); color: var(--night); border: 0; border-radius: 4px; }
+.invite .close svg { width: 1rem; height: 1rem; }
+.invite :focus-visible { outline-color: var(--marigold); }
+
+/* ---- the release calendar page ---- */
+.dates { padding: clamp(2rem, 5vw, 4rem) var(--gutter) 3rem; }
+.dates h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); max-width: 18em; }
+.dates .intro { margin-top: 1rem; max-width: 44rem; }
+.dates h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: 2.6rem 0 1.2rem; }
+.dates ul { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(26rem, 100%), 1fr)); }
+.dates li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); background: var(--chalk); color: var(--night); border-radius: 4px; overflow: hidden; }
+.dates img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dates li div { padding: .8rem 1rem 1rem; }
+.dates .when { font-weight: 700; color: #A8421F; line-height: 1.25; }
+.dates h3 { font-size: 1.3rem; line-height: 1.12; margin: .15rem 0 .35rem; }
+.dates h3 a { text-decoration: none; }
+.dates li p { line-height: 1.34; }
+.dates + footer { margin: 0; }
+.dates .kind { margin-top: .4rem; font-size: 1.05rem; }
+
 .all { margin-top: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 1.5rem; }
 .tools { position: sticky; top: 0; z-index: 20; margin: 1.2rem calc(-1 * var(--gutter)) 0; padding: .9rem var(--gutter); background: var(--bedrock); display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.6rem; }
 .set { display: flex; align-items: center; gap: .3rem; }
@@ -273,6 +314,10 @@ footer :focus-visible { outline-color: #2A1208; }
 }
 @media (max-width: 620px) {
   .tools { position: static; gap: .9rem; }
+  .invite { right: 0; left: 0; bottom: 0; width: auto; border-radius: 10px 10px 0 0; }
+  .invite .scene { height: 5rem; }
+  .dates li { grid-template-columns: minmax(0, 1fr); }
+  .dates img { aspect-ratio: 16 / 9; }
   .set { flex-wrap: wrap; gap: .35rem; }
   .set > span { flex-basis: 100%; }
   .set button { border: 2px solid rgb(247 245 238 / .4); }

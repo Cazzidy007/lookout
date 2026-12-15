@@ -22,11 +22,18 @@ Without the key it still works, using only the hand-picked list in `data/curated
 
 Out of the box, alerts are posted as issues on this repo, and GitHub emails them to you.
 
-To let other people subscribe, make a free [Buttondown](https://buttondown.com) account, then:
+To let other people subscribe, and to switch from plain GitHub emails to the designed one, make a free [Buttondown](https://buttondown.com) account, then:
 
 1. Add your API key as a repository secret named `BUTTONDOWN_API_KEY`.
-2. Put your username in `config.json` under `buttondown_username`. A signup box appears on the site.
+2. Put your username in `config.json` under `buttondown_username`. The signup popup, button and form appear on the site.
 3. Subscribe yourself. Alerts now go through Buttondown instead of GitHub.
+4. To see the design first, go to **Actions > Daily check > Run workflow**, tick the sample box, and look for a draft in Buttondown.
+
+Addresses live in Buttondown, never in this repo. The popup waits until someone has looked at three picks or spent a while on the page, and a "no thanks" keeps it away for 60 days.
+
+## For search engines and calendars
+
+`site/releases/` is a plain page of every upcoming release, rebuilt each morning. `site/calendar.ics` is the same list as a calendar feed. Every pick has its own link, so sharing one opens that exact title.
 
 ## How it decides
 

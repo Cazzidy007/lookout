@@ -39,7 +39,7 @@ class Alerts(unittest.TestCase):
         _, state = self.day("2026-09-01", [title("a", "2026-08-30")], {})
         got, state = self.day("2026-11-01", [uk], state)
         self.assertEqual(got, [("out", "bp")])
-        self.assertIn("another email", notify.block("out", uk))
+        self.assertIn("another email", notify.note("out", uk))
         got, state = self.day("2026-12-01", [uk], state)
         self.assertEqual(got, [])
         us = title("bp", "2026-11-01", landed=True)
@@ -64,6 +64,21 @@ class Alerts(unittest.TestCase):
         _, state = self.day("2026-09-01", [title("tv-5", "2026-12-16")], {})
         got, _ = self.day("2026-09-02", [title("picked-name", "2026-12-16", also=["tv-5"])], state)
         self.assertEqual(got, [])
+
+
+class Email(unittest.TestCase):
+    def test_it_renders_and_escapes(self):
+        notify.TODAY = dt.date.fromisoformat("2026-12-15")
+        t = title("x", "2027-01-20", name='Cats & "Dogs" <b>', hook="A <script> in a blurb.", mood="nature", type="series", maker="Silverback Films", cover="lion")
+        news = [("soon", t), ("out", {**t, "id": "y", "date": "2026-12-15"})]
+        body = notify.write_html(news, t)
+        self.assertNotIn("<script>", body)
+        self.assertNotIn("\n", body)
+        self.assertIn("covers/lion.png", body)
+        self.assertIn("calendar.google.com", body)
+        self.assertIn("Cats &amp; &quot;Dogs&quot;", body)
+        self.assertEqual(notify.subject(news), 'Cats & "Dogs" <b> arrives on Netflix January 20, 2027 (and 1 more)')
+        self.assertIn("in 5 weeks", notify.when_line("soon", t))
 
 
 if __name__ == "__main__":

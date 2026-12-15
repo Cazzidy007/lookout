@@ -30,6 +30,7 @@
   const recent = store.get("recent", {});       // what was shown lately, per mood
   let freeOnly = store.get("free", false);
   let lastSeen = null;
+  let looked = 0;               // picks shown in this visit
 
   // ---- choosing
   const isFree = t => (t.where || []).some(w => w.kind === "free");
@@ -120,6 +121,7 @@
     return `${w.every(x => x.kind === "rent") ? "To rent or buy on" : "On"} ${list(w.map(x => x.name))}.`;
   }
   function show(mood, t, focus = true) {
+    looked++;
     const band = $(`.band[data-mood=${mood}]`);
     const box = $(".pick", band);
     box.replaceChildren();
@@ -133,7 +135,13 @@
       again.onclick = () => { lastSeen = null; show(mood, choose(mood)); };
       const done = el("button", { type: "button", textContent: "I've seen it" });
       done.onclick = () => { mark(t.id, true); lastSeen = t; show(mood, choose(mood)); };
-      const side = el("div", { className: "side" }, done);
+      const share = el("button", { type: "button", textContent: "Share it" });
+      share.onclick = async () => {
+        const url = location.origin + location.pathname + "#" + t.id;
+        if (navigator.share && matchMedia("(hover: none)").matches) return navigator.share({ title: t.title, text: `${t.title}: ${t.hook}`, url }).catch(() => {});
+        try { await navigator.clipboard.writeText(url); share.textContent = "Link copied"; } catch { prompt("Copy this link", url); }
+      };
+      const side = el("div", { className: "side" }, done, share);
       if (pool(mood).some(isFree) && !pool(mood).every(isFree)) {
         const box = el("input", { type: "checkbox", checked: freeOnly });
         box.onchange = () => { freeOnly = box.checked; store.set("free", freeOnly); if (freeOnly && !isFree(t)) show(mood, choose(mood)); };
@@ -155,10 +163,10 @@
     box.append(text);
     band.classList.toggle("pictured", !!t);
     if (t) box.append(picture(t, "still"));
-    open(mood);
+    open(mood, t?.id);        // the address always points at what's on screen, so it can be shared
     if (focus) $("h3", box).focus({ preventScroll: true });
   }
-  function open(mood) {
+  function open(mood, id) {
     document.querySelectorAll(".band").forEach(b => {
       const on = b.dataset.mood === mood;
       b.classList.toggle("open", on);
@@ -168,7 +176,7 @@
     peek(null);
     if (mood) stage.dataset.open = mood;
     else { if (stage.dataset.open) fillPeek(stage.dataset.open); delete stage.dataset.open; }
-    history.replaceState(null, "", mood ? "#" + mood : location.pathname + location.search);
+    history.replaceState(null, "", mood ? "#" + (id || mood) : location.pathname + location.search);
   }
 
   // ---- pointing at a mood
@@ -401,15 +409,60 @@
   $("#hide").onchange = e => { hideSeen = e.target.checked; store.set("hide", hideSeen); rearrange(); };
   drawList();
 
-  // ---- alerts and credits
-  if (data.buttondown) {
-    $("#alerts form").action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(data.buttondown)}`;
-    $("#alerts").hidden = false;
+  // ---- the email
+  const invite = $("#invite");
+  const REST_DAYS = 60;                         // after a "no thanks", leave people alone for this long
+  if (new URLSearchParams(location.search).get("from") === "email") {
+    store.set("joined", true);                  // they came from the email, so they already get it
+    history.replaceState(null, "", location.pathname + location.hash);
   }
+  function showInvite(asked) {
+    if (!invite.hidden) return;
+    $(".scene", invite).innerHTML = COVERS({ mood: "space", title: "", cover: "dome" });
+    invite.hidden = false;
+    if (asked) $("input", invite).focus();      // only when they asked for it: never grab the cursor otherwise
+  }
+  function hideInvite() {
+    if (invite.hidden) return;
+    invite.hidden = true;
+    if (!store.get("joined", false)) store.set("asked", Date.now());
+  }
+  if (data.buttondown) {
+    document.querySelectorAll("#alerts form, #invite form").forEach(form => {
+      form.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(data.buttondown)}`;
+      form.addEventListener("submit", e => {
+        if (data.demo) e.preventDefault();
+        store.set("joined", true);
+        $("#email-me").hidden = true;
+        setTimeout(() => form.replaceWith(el("p", { className: "done", textContent: "Almost there. Check your inbox and confirm, and you're in." })), 50);
+      });
+    });
+    const joined = store.get("joined", false);
+    $("#alerts").hidden = joined;
+    $("#email-me").hidden = joined;
+    $("#email-me").onclick = () => showInvite(true);
+    $(".close", invite).onclick = hideInvite;
+    addEventListener("keydown", e => { if (e.key === "Escape") hideInvite(); });
+    // Ask once, and only someone who is clearly enjoying it: three picks in, or a good while on the page.
+    const rested = Date.now() - store.get("asked", 0) > REST_DAYS * 864e5;
+    if (!joined && rested) {
+      const began = Date.now();
+      const watch = setInterval(() => {
+        const busy = document.hidden || document.activeElement?.matches("input");
+        const seconds = (Date.now() - began) / 1000;
+        if (store.get("joined", false) || !invite.hidden) return clearInterval(watch);
+        if (!busy && ((looked >= 3 && seconds > 20) || (seconds > 75 && scrollY > innerHeight * .6))) { clearInterval(watch); showInvite(); }
+      }, 1500);
+    }
+  }
+
+  // ---- credits
   $("#credit").hidden = !data.live;
   $("#checked").textContent = `Last checked for new titles on ${asDate(data.checked).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.`;
 
   // ---- links like /#space open that mood
-  const start = location.hash.slice(1);
+  const start = decodeURIComponent(location.hash.slice(1));
+  const shared = data.titles.find(t => t.id === start);
   if (names[start]) show(start, choose(start), false);
+  else if (shared) show(shared.mood, shared, false);
 })();
