@@ -28,10 +28,12 @@ REGION = CONFIG["region"]
 API = os.environ.get("TMDB_API", "https://api.themoviedb.org/3")
 IMG = "https://image.tmdb.org/t/p/"
 KEY = os.environ.get("TMDB_KEY", "").strip()
+TVMAZE = os.environ.get("TVMAZE_API", "https://api.tvmaze.com/schedule/full")
 TODAY = dt.date.fromisoformat(os.environ["LOOKOUT_TODAY"]) if os.environ.get("LOOKOUT_TODAY") else dt.date.today()
 
 BACK, AHEAD = 120, 365          # how far around today to look for new titles, in days
-TV_PAGES, FILM_PAGES, GEM_PAGES = 40, 25, 8   # 20 titles per page
+TV_PAGES, FILM_PAGES = 40, 25   # 20 titles per page
+OLD = 400                       # after this many days, the channel it first aired on is no use for finding it
 
 # Long-running series where every episode is its own documentary.
 STRANDS = {
@@ -45,7 +47,18 @@ MAKERS = ["BBC Studios Natural History Unit", "BBC Studios", "Silverback Films",
           "Windfall Films", "Pioneer Productions", "Cosmos Studios", "Florentine Films", "Maya Vision", "Atlantic Productions"]
 UK_ONLY = {"bbc one", "bbc two", "bbc three", "bbc four", "bbc iplayer", "itv1", "itv", "channel 4", "channel 5", "5", "sky nature",
            "sky documentaries", "sky history", "more4"}
-FREE_SERVICES = {"pbs", "tubi tv", "tubi", "pluto tv", "kanopy", "hoopla", "the roku channel", "youtube free", "plex"}
+# One name per service, best known first. Anything not listed only shows when nothing better carries the title.
+SERVICES = ["Netflix", "Disney+", "Hulu", "HBO Max", "Apple TV", "Prime Video", "PBS", "Peacock", "Paramount+", "Discovery+", "Tubi", "Pluto TV",
+            "Kanopy", "Hoopla", "The Roku Channel", "Plex", "YouTube", "National Geographic", "BBC America", "AMC+", "BBC Select", "BritBox",
+            "Curiosity Stream", "Criterion Channel", "History Vault", "Smithsonian Channel", "Science Channel", "NBC", "History", "Discovery"]
+ALSO_KNOWN = {"disney plus": "Disney+", "amazon prime video": "Prime Video", "amazon prime video free": "Prime Video", "amazon video": "Prime Video",
+              "apple tv plus": "Apple TV", "apple tv+": "Apple TV", "apple tv store": "Apple TV", "max": "HBO Max", "hbo": "HBO Max", "thirteen": "PBS",
+              "kqed": "PBS", "weta+": "PBS", "pbs masterpiece": "PBS", "peacock premium": "Peacock", "peacock premium plus": "Peacock",
+              "paramount plus": "Paramount+", "discovery +": "Discovery+", "discovery plus": "Discovery+", "tubi tv": "Tubi", "youtube free": "YouTube",
+              "britbox": "BritBox", "amc plus": "AMC+", "curiositystream": "Curiosity Stream", "nat geo": "National Geographic"}
+FREE = {"PBS", "Tubi", "Pluto TV", "Kanopy", "Hoopla", "The Roku Channel", "Plex", "YouTube"}
+# Live TV bundles carry every channel, and these others are not really US services.
+NOT_USEFUL = re.compile(r"philo|fubo|youtube tv|sling|directv|spectrum|mx player|tencent|ondemandkorea|justwatch", re.I)
 STREAMER_SITES = ("netflix.com", "disneyplus.com", "tv.apple.com", "hulu.com", "pbs.org", "max.com", "hbomax.com", "amazon.com",
                   "primevideo.com", "peacocktv.com", "paramountplus.com", "curiositystream.com", "nationalgeographic.com",
                   "youtube.com", "plus.nasa.gov", "smithsonianchannel.com")
@@ -112,43 +125,58 @@ def slug(s):
 
 
 def tidy(text, limit=240):
-    """First sentence or two of a blurb, never cut mid-word."""
+    """First sentence or two of a blurb, never cut mid-word or at "Dr."."""
     text = re.sub(r"\s*\u2014\s*", ", ", " ".join((text or "").split()))
     if len(text) <= limit:
         return text
     cut = text[:limit]
-    stop = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
-    return cut[:stop + 1] if stop > 60 else cut[:cut.rfind(" ")].rstrip(",;:") + "..."
+    ends = [m.start() for m in re.finditer(r"(?<!\bDr)(?<!\bMr)(?<!\bMrs)(?<!\bMs)(?<!\bSt)(?<!\bvs)(?<!\b[A-Z])[.!?] ", cut)]
+    return cut[:ends[-1] + 1] if ends and ends[-1] > 60 else cut[:cut.rfind(" ")].rstrip(",;:") + "..."
 
 
-def where_to_watch(d, title):
-    """US services carrying it, best first, plus the most direct link we can find."""
+def service(name):
+    name = re.sub(r"\s+(with Ads|(Apple TV|Amazon|Roku)( Premium)? Channel)$", "", re.sub(r"\s+Standard with Ads$", "", name), flags=re.I).strip()
+    known = {s.lower(): s for s in SERVICES}
+    return ALSO_KNOWN.get(name.lower()) or known.get(name.lower()) or name
+
+
+def where_to_watch(d, title, date):
+    """Returns (services, link, landed). landed means it can be watched in the US right now."""
     offers = ((d.get("watch/providers") or {}).get("results") or {}).get(REGION, {})
-    found, seen = [], set()
-    for group, kind in (("free", "free"), ("ads", "free"), ("flatrate", "sub"), ("rent", "rent")):
+    found = {}
+    for group in ("free", "ads", "flatrate", "rent"):
         for p in offers.get(group, []):
-            name = re.sub(r"\s+(Standard )?with Ads$", "", p["provider_name"])
-            name = {"Disney Plus": "Disney+", "Apple TV Plus": "Apple TV", "Paramount Plus": "Paramount+", "Tubi TV": "Tubi",
-                    "Amazon Prime Video": "Prime Video", "Amazon Video": "Prime Video"}.get(name, name)
-            if re.search(r"(Amazon|Apple TV|Roku)( Premium)? Channel$", name) or name.lower() in seen:
+            if NOT_USEFUL.search(p["provider_name"]) and p["provider_name"].lower() != "youtube free":
                 continue
-            seen.add(name.lower())
-            found.append({"name": name, "kind": "free" if name.lower() in FREE_SERVICES else kind})
-    if any(f["kind"] != "rent" for f in found):
-        found = [f for f in found if f["kind"] != "rent"]
-    landed = bool(found)
-    if not found:   # not streaming yet, so name the channel instead
-        for n in d.get("networks", []):
-            uk = n["name"].lower() in UK_ONLY
-            found.append({"name": n["name"] + (" (UK)" if uk else ""), "kind": "uk" if uk else
-                          "free" if n["name"].lower() in FREE_SERVICES else "sub"})
+            name = service(p["provider_name"])
+            free = name in FREE or (group in ("free", "ads") and name == "Prime Video")
+            found.setdefault(name, "rent" if group == "rent" else "free" if free else "sub")
+    if any(k != "rent" for k in found.values()):
+        found = {n: k for n, k in found.items() if k != "rent"}
+    if any(n in SERVICES for n in found):
+        found = {n: k for n, k in found.items() if n in SERVICES}
+    where = [{"name": n, "kind": k} for n, k in sorted(found.items(), key=lambda x: SERVICES.index(x[0]) if x[0] in SERVICES else 99)][:4]
+    landed = bool(where)
+    if not where and (TODAY - dt.date.fromisoformat(date)).days < OLD:      # new or upcoming, so the channel tells you where it will be
+        where = channels([(n["name"], n.get("origin_country") == "GB") for n in d.get("networks", [])])
     home = d.get("homepage") or ""
-    host = urllib.parse.urlparse(home).netloc.lower()
-    if home.startswith("https://") and any(host == s or host.endswith("." + s) for s in STREAMER_SITES):
-        link = home
-    else:
-        link = offers.get("link") or justwatch(title)
-    return found[:4], link, landed
+    link = home if direct(home) else offers.get("link") or justwatch(title)
+    return where, link, landed
+
+
+def channels(names):
+    out = []
+    for name, british in names:
+        uk = british or name.lower() in UK_ONLY
+        name = name if uk else service(name)
+        out.append({"name": name + (" (UK)" if uk else ""), "kind": "uk" if uk else "free" if name in FREE else "sub"})
+    us = [w for w in out if w["kind"] != "uk"]
+    return (us or out)[:3]
+
+
+def direct(url):
+    host = urllib.parse.urlparse(url or "").netloc.lower()
+    return (url or "").startswith("https://") and any(host == s or host.endswith("." + s) for s in STREAMER_SITES)
 
 
 def justwatch(title):
@@ -166,7 +194,7 @@ def as_item(kind, d):
         "networks": [n["name"] for n in d.get("networks", [])],
         "votes": d.get("vote_count"), "score": d.get("vote_average"),
         "minutes": d.get("runtime") if not tv else None, "type": "series" if tv else "film",
-        "language": d.get("original_language"),
+        "season": d.get("number_of_seasons") if tv else None,
     }
 
 
@@ -188,12 +216,14 @@ def entry(kind, d, mood, reason, season=None):
     if season:
         title, date, episodes = f"{title}, season {season['season_number']}", season["air_date"], season.get("episode_count")
         key += f"-s{season['season_number']}"
-    where, link, landed = where_to_watch(d, name)
+    where, link, landed = where_to_watch(d, name, date)
     makers = [c["name"] for c in d.get("production_companies", [])]
     nets = [n["name"] for n in d.get("networks", [])]
     e = {"id": key, "title": title, "mood": mood, "date": date, "type": "series" if tv else "film",
          "maker": (makers or nets or [""])[0], "hook": tidy(season.get("overview") if season else "") or tidy(d.get("overview")),
          "where": where, "link": link, "landed": landed, "why": reason, **pictures(d)}
+    if not where:
+        e["gone"] = True        # nowhere to watch it in the US for now
     if episodes:
         e["episodes"] = episodes
     if not tv and d.get("runtime"):
@@ -217,7 +247,7 @@ def stem(title):
     return plain(re.split(r":|,? \(?part (?:\d+|one|two|three|four|five|six)\b|,? \|", title, maxsplit=1, flags=re.I)[0])
 
 
-def find_strands():
+def find_strands(years):
     """New NOVA, Nature and Secrets of the Dead episodes, each treated as its own title.
     Multi-part specials are folded into one, so they count (and alert) once."""
     out = []
@@ -228,7 +258,8 @@ def find_strands():
             print(f"  could not find {name}, skipping it today")
             continue
         show = details("tv", hits[0]["id"])
-        for season in [s for s in show.get("seasons", []) if s["season_number"] > 0][-3:]:
+        seasons = [s for s in show.get("seasons", []) if s["season_number"] > 0]
+        for season in [s for s in seasons if s in seasons[-3:] or int((s.get("air_date") or "0")[:4]) in years]:
             parts = {}
             for ep in get(f"/tv/{show['id']}/season/{season['season_number']}").get("episodes", []):
                 if not ep.get("air_date"):
@@ -238,8 +269,9 @@ def find_strands():
                     first.update(type="series", episodes=first.get("episodes", 1) + 1)
                     first.pop("minutes", None)
                     if plain(first["title"]) != plain(f"{name} {ep['name']}"):
-                        first["title"] = f"{name}: {re.split(r':|,? [(]?[Pp]art ', ep['name'])[0].strip()}"
+                        first["title"] = f"{name}: {re.split(r':|,? [(]?[Pp]art | [|]', ep['name'])[0].strip(' |')}"
                     continue
+                ep["name"] = ep["name"].strip(" |")
                 mood, reason = judge({"title": ep["name"], "overview": ep.get("overview", ""), "strand": name, "type": "film"})
                 e = {"id": f"ep-{ep['id']}", "title": f"{name}: {ep['name']}", "mood": mood, "date": ep["air_date"], "type": "film",
                      "maker": name, "strand": name, "stem": stem(ep["name"]), "hook": tidy(ep.get("overview")),
@@ -249,8 +281,6 @@ def find_strands():
                     e["minutes"] = ep["runtime"]
                 if ep.get("still_path"):
                     e["image"] = f"{IMG}w1280{ep['still_path']}"
-                elif show.get("backdrop_path"):
-                    e["image"] = f"{IMG}w1280{show['backdrop_path']}"
                 parts[e["stem"]] = e
                 out.append(e)
     return out
@@ -267,9 +297,6 @@ def find_new(known_ids):
     if makers:
         tv |= set(discover("tv", TV_PAGES, with_companies=makers, **span))
         film |= set(discover("movie", FILM_PAGES, with_companies=makers, **film_span))
-    best = {"sort_by": "vote_average.desc", "vote_average.gte": 7.8}
-    tv |= set(discover("tv", GEM_PAGES, **best, **{"vote_count.gte": 80}))
-    film |= set(discover("movie", GEM_PAGES, **best, **{"vote_count.gte": 200}))
     tv |= {int(i.split("-")[1]) for i in known_ids if re.fullmatch(r"tv-\d+", i)}
     film |= {int(i.split("-")[1]) for i in known_ids if re.fullmatch(r"movie-\d+", i)}
     print(f"  looking at {len(tv)} series, {len(returning)} returning series and {len(film)} films")
@@ -285,12 +312,31 @@ def find_new(known_ids):
                 turned_away.append((d.get("name") or d.get("title"), reason))
                 continue
             first = d.get("first_air_date") if kind == "tv" else d.get("release_date")
-            if first and d.get("overview"):
+            if first and d.get("overview") and i not in returning:
                 found.append(entry(kind, d, mood, reason))
             for s in d.get("seasons", []) if kind == "tv" else []:
                 if s["season_number"] > 1 and in_window(s.get("air_date")):
                     found.append(entry(kind, d, mood, reason, season=s))
     return found, turned_away
+
+
+def look_up(c, year):
+    """Finds a hand-picked title on TMDB: right kind and year first, then looser."""
+    def closeness(r, names):
+        own = [r.get(k) or "" for k in ("name", "original_name", "title", "original_title")]
+        same = max(difflib.SequenceMatcher(None, plain(a), plain(b)).ratio() for a in names for b in own)
+        y = int((r.get("first_air_date") or r.get("release_date") or "0")[:4] or 0)
+        return same - 0.1 * min(abs(y - year), 5)
+    names = [c["title"], *c.get("aka", [])]
+    kinds = ["tv", "movie"] if c["type"] == "series" else ["movie", "tv"]
+    for kind in kinds:
+        for extra in ({"first_air_date_year" if kind == "tv" else "primary_release_year": year}, {}):
+            results = [r for n in names for r in get(f"/search/{kind}", query=n, **extra).get("results", []) if 99 in r.get("genre_ids", [])]
+            if results:
+                top = max(results, key=lambda r: closeness(r, names))
+                if closeness(top, names) >= 0.85:
+                    return kind, top["id"]
+    return None, None
 
 
 def match_curated(curated, episodes):
@@ -311,30 +357,84 @@ def match_curated(curated, episodes):
                         c["minutes"] = e["minutes"]
             c["landed"] = True
             continue
-        kind, field, yearkey = ("tv", "name", "first_air_date_year") if c["type"] == "series" else ("movie", "title", "primary_release_year")
         year = int(c["date"][:4])
-        results = get(f"/search/{kind}", query=c["title"], **{yearkey: year}).get("results", []) or get(f"/search/{kind}", query=c["title"]).get("results", [])
-        datekey = "first_air_date" if kind == "tv" else "release_date"
-        def closeness(r):
-            names = [r.get(field) or "", r.get("original_" + field) or ""]
-            same = max(difflib.SequenceMatcher(None, plain(c["title"]), plain(n)).ratio() for n in names)
-            y = int((r.get(datekey) or "0")[:4] or 0)
-            return same - 0.1 * min(abs(y - year), 5)
-        results = sorted((r for r in results if 99 in r.get("genre_ids", [])), key=closeness, reverse=True)
-        if not results or closeness(results[0]) < 0.85:
+        kind, tmdb_id = c.pop("tmdb").split("-") if c.get("tmdb") else look_up(c, year)
+        d = details(kind, tmdb_id) if tmdb_id else {}
+        if not d:
             print(f"  no match for {c['title']} ({year})")
             continue
-        d = details(kind, results[0]["id"])
         c["also"] = [f"{kind}-{d['id']}"]
         c.update(pictures(d))
-        where, link, landed = where_to_watch(d, c["title"])
+        aired = c["date"] if len(c["date"]) == 10 else f"{year}-01-01"
+        where, link, landed = where_to_watch(d, c["title"], aired)
         if landed or not c.get("where"):
             c["where"] = where
+        if not c["where"]:
+            c["gone"] = True
         if landed or "link" not in c:
             c["link"] = link
         c["landed"] = landed
         if kind == "movie" and d.get("runtime"):
             c["minutes"] = d["runtime"]
+
+
+# ---------------------------------------------------------------- TVmaze, for titles TMDB has not heard of yet
+
+def find_on_tvmaze(episodes):
+    """Reads TVmaze's list of everything scheduled to air. Best effort: if it's down, the check carries on without it."""
+    try:
+        req = urllib.request.Request(TVMAZE, headers={"User-Agent": "lookout"})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            schedule = json.load(r)
+    except (urllib.error.URLError, TimeoutError, ValueError) as e:
+        print(f"  TVmaze is not answering ({e}), skipping it today")
+        return []
+    words = lambda s: " ".join(re.sub(r"<[^>]+>", " ", s or "").replace("&amp;", "&").split())
+    known = {(e["strand"], stem(e["title"].split(": ", 1)[1])) for e in episodes}
+    out, looked_at = {}, set()
+    for ep in schedule:
+        show = (ep.get("_embedded") or {}).get("show") or ep.get("show") or {}
+        if show.get("type") != "Documentary" or show.get("language") not in ("English", None) or not in_window(ep.get("airdate")):
+            continue
+        looked_at.add(show["id"])
+        channel = show.get("network") or show.get("webChannel") or {}
+        where = channels([(channel["name"], ((channel.get("country") or {}).get("code")) == "GB")]) if channel.get("name") else []
+        picture = (ep.get("image") or {}).get("original")
+        if show["name"] in STRANDS and channel.get("name") == "PBS":
+            name, s = show["name"], stem(ep["name"])
+            if (name, s) in known or re.fullmatch(r"(episode \d+|tba|tbd)", s):
+                continue
+            known.add((name, s))
+            mood, reason = judge({"title": ep["name"], "overview": words(ep.get("summary")), "strand": name, "type": "film"})
+            e = {"id": f"tvm-ep-{ep['id']}", "title": f"{name}: {ep['name']}", "type": "film", "maker": name, "strand": name,
+                 "link": STRANDS[name]["link"], "hook": tidy(words(ep.get("summary"))), "minutes": ep.get("runtime")}
+        else:
+            key = f"tvm-{show['id']}-s{ep.get('season')}"
+            if ep.get("number") != 1 or key in out:
+                continue
+            blurb = words(show.get("summary")) or words(ep.get("summary"))
+            mood, reason = judge({"title": show["name"], "overview": blurb, "genres": ["Documentary"], "type": "series", "makers": [],
+                                  "keywords": show.get("genres") or [], "networks": [channel.get("name", "")], "season": ep.get("season")})
+            e = {"id": key, "title": show["name"] + (f", season {ep['season']}" if ep.get("season", 1) > 1 else ""), "type": "series",
+                 "maker": channel.get("name", ""), "hook": tidy(blurb),
+                 "link": show["officialSite"] if direct(show.get("officialSite")) else justwatch(show["name"])}
+            picture = picture or None
+        if mood and e["hook"]:
+            e.update(mood=mood, date=ep["airdate"], where=where, landed=False, why=f"{reason} (TVmaze)")
+            if picture and picture.startswith("https://"):
+                e["image"] = picture
+            out[e["id"]] = {k: v for k, v in e.items() if v is not None}
+    print(f"  TVmaze: looked at {len(looked_at)} documentary shows, kept {len(out)}")
+    return list(out.values())
+
+
+def same(a, b):
+    """The same title from two sources: matching names, dates within two months."""
+    if plain(a["title"]) != plain(b["title"]):
+        return False
+    if len(a["date"]) < 10 or len(b["date"]) < 10:
+        return a["date"][:4] == b["date"][:4]
+    return abs((dt.date.fromisoformat(a["date"]) - dt.date.fromisoformat(b["date"])).days) <= 60
 
 
 # ---------------------------------------------------------------- main
@@ -349,7 +449,7 @@ def main():
     found = []
     if KEY:
         print("Checking TMDB")
-        episodes = find_strands()
+        episodes = find_strands({int(c["date"][:4]) for c in curated if c.get("strand")})
         match_curated(curated, episodes)
         taken = {i for c in curated for i in c.get("also", [])}
         new, turned_away = find_new({t["id"] for t in saved if not t.get("picked")} - taken)
@@ -364,6 +464,11 @@ def main():
             e.pop("fresh", None)
             e.pop("stem", None)
             found.append(e)
+        # TVmaze fills the gaps, and whatever it found earlier stays until TMDB catches up
+        for e in find_on_tvmaze(episodes) + [t for t in saved if t["id"].startswith("tvm-")]:
+            if e["id"] not in have and not any(same(e, t) for t in curated + found):
+                have.add(e["id"])
+                found.append(e)
         # episodes that have scrolled out of the last few seasons stay in the library
         found += [t for t in saved if t["id"].startswith("ep-") and t["id"] not in have and t["id"] not in taken]
         print(f"  kept {len(found)}, turned away {len(turned_away)}")
@@ -379,7 +484,7 @@ def main():
     titles.sort(key=lambda t: (t["date"], t["title"]), reverse=True)
     saved_path.write_text("[\n" + ",\n".join(" " + json.dumps(t, ensure_ascii=False) for t in titles) + "\n]\n", "utf-8")
 
-    keep = ("id", "title", "mood", "date", "type", "episodes", "minutes", "maker", "voice", "hook", "where", "link", "image", "cover", "upcoming")
+    keep = ("id", "title", "mood", "date", "type", "episodes", "minutes", "maker", "voice", "hook", "where", "link", "image", "cover", "upcoming", "gone")
     site = {"checked": TODAY.isoformat(), "live": bool(KEY), "buttondown": CONFIG.get("buttondown_username", ""),
             "titles": [{k: t[k] for k in keep if k in t} for t in titles]}
     (ROOT / "site/data.js").write_text("window.LOOKOUT = " + json.dumps(site, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n", "utf-8")

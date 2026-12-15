@@ -48,6 +48,18 @@ class Alerts(unittest.TestCase):
         got, state = self.day("2027-01-11", [us], state)
         self.assertEqual(got, [])
 
+    def test_cinema_release_waits_until_it_streams(self):
+        _, state = self.day("2026-09-01", [title("a", "2026-08-30")], {})
+        got, state = self.day("2026-10-01", [title("film", "2026-09-28", where=[], landed=False)], state)
+        self.assertEqual(got, [])
+        got, state = self.day("2026-12-28", [title("film", "2026-09-28", landed=True)], state)
+        self.assertEqual(got, [("arrived", "film")])
+
+    def test_moving_between_sources_does_not_repeat(self):
+        _, state = self.day("2026-12-01", [title("a", "2026-11-30"), title("tvm-9-s1", "2027-01-13", name="Transparent Earth")], {})
+        got, _ = self.day("2026-12-02", [title("tv-77", "2027-01-13", name="Transparent Earth")], state)
+        self.assertEqual(got, [])
+
     def test_same_title_under_a_new_id_does_not_repeat(self):
         _, state = self.day("2026-09-01", [title("tv-5", "2026-12-16")], {})
         got, _ = self.day("2026-09-02", [title("picked-name", "2026-12-16", also=["tv-5"])], state)

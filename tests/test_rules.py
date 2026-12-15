@@ -13,6 +13,11 @@ def show(title, overview, makers=(), networks=(), genres=("Documentary",), keywo
 
 
 GOOD = [
+    ("nature", show("Lion", "The true story of a lion cub and his pride on the savanna.", ["National Geographic"], ["National Geographic"])),
+    ("nature", show("Wolves Up Close", "A pack of wolves hunts in the Arctic.", ["National Geographic"], type="film", minutes=45)),
+    ("nature", show("David Attenborough: A Life on Our Planet", "A witness statement for the natural world.", ["Silverback Films"], genres=("Documentary", "Drama"), type="film", minutes=83)),
+    ("history", show("Bettany Hughes' Lost Worlds", "The historian explores ancient temples and ruins.", ["SandStone Global"], ["Channel 4"])),
+    ("nature", show("Transparent Earth", "Deep beneath the oceans and volcanoes, how the planet's past shaped its wildlife.", [], ["PBS"])),
     ("nature", show("Africa: Earth's Wild Home", "Discover how all wildlife in Africa is shaped by the place it calls home.", ["National Geographic Studios"], ["National Geographic"])),
     ("nature", show("Arctic", "Polar bears, whales and other wildlife in the fastest-changing place on Earth.", ["Silverback Films"], ["Netflix"])),
     ("nature", show("Arctic", "From the creators of Our Planet, a journey across the Arctic to meet its wildlife: polar bears and whales.", [], ["Netflix"])),
@@ -30,6 +35,17 @@ GOOD = [
     ("nature", dict(title="Ballet of the Birds", overview="", strand="Nature", type="film")),
 ]
 SLOP = [
+    # every one of these got through on the first live run
+    show("Animal Park", "Ben and Kate help Longleat's keepers with their animals.", ["BBC"], ["BBC One"], season=27),
+    show("Texas Parks and Wildlife", "Wildlife and nature in Texas.", [], ["PBS"], season=42),
+    show("The Defiant Ones", "The stories of Jimmy Iovine and Dr. Dre, who defied the odds in the music world.", ["Silverback 5150 Pictures"], ["HBO"], votes=200, score=8.2),
+    show("Days That Shocked the World", "Historical events that changed history and the 20th century.", ["Bossa Nova Productions"], ["Prime Video"]),
+    show("Core Kyoto", "Temples, centuries of history and ancient crafts.", ["NHK"], ["NHK World"]),
+    show("Die Tudors", "History of the Tudor dynasty in the 16th century.", ["History Hit"], ["National Geographic"]),
+    show("Animal Oddballs", "Nature's quirkiest creatures and their oddball behavior.", ["National Geographic"], ["National Geographic"]),
+    show("Sesame Street and the Great Elephant Adventure", "Elephants in the wild.", ["PBS"], ["PBS"]),
+    show("Jodorowsky's Dune", "The story of the greatest science fiction film never made.", ["Snowfort Pictures"], type="film", votes=900, score=7.8),
+    show("Strip the Cosmos", "How the universe, planets and black holes work.", ["Windfall Films"], ["Science Channel"], season=5),
     show("Ancient Aliens", "Did extraterrestrials visit ancient civilizations?", ["Prometheus Entertainment"], ["History"], votes=900, score=7.6),
     show("Ancient Apocalypse", "Graham Hancock hunts for a lost Ice Age civilization in ancient ruins.", ["ITN Productions"], ["Netflix"], votes=400, score=7.5),
     show("The Curse of Oak Island", "Brothers search for historical treasure on an island with ancient secrets.", ["Prometheus"], ["History"], votes=300, score=7.8),

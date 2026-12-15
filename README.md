@@ -35,10 +35,11 @@ All the taste lives in `scripts/rules.py`. A title gets in only if it:
 1. is a documentary, and not reality, crime, drama, music or a kids' show
 2. avoids every blocked topic (ancient aliens, true crime, celebrity profiles, treasure hunters and so on)
 3. is clearly about nature, space or history
-4. comes from a trusted maker or channel (BBC Natural History Unit, Silverback, Nat Geo, NOVA and others), or has strong viewer scores
-5. isn't rated poorly once enough people have seen it
+4. comes from one of a short list of studios that only make the good stuff (BBC Natural History Unit, Silverback, Wildstar, Lion Television and others), is a PBS strand like NOVA, or is a new title, squarely on topic, from a big name such as Nat Geo, PBS or the BBC
+5. isn't season 5 or later of a long-running show, unless it's one of those studios and viewers love it
+6. isn't rated poorly once enough people have seen it
 
-Being on Netflix doesn't count for anything on its own. `data/turned-away.txt` lists what was kept out on the last check and why.
+History on Netflix doesn't count on its own, because it's too often actors in costume. `data/turned-away.txt` lists what was kept out on the last check and why.
 
 To change its mind, edit the lists at the top of `scripts/rules.py`. To add a favorite of your own, add a line to `data/curated.json`.
 
@@ -62,6 +63,6 @@ Then open http://localhost:8000. It needs Python and nothing else.
 
 ## Credits
 
-Titles and pictures come from [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability comes from [JustWatch](https://www.justwatch.com). Both are free for non-commercial use, so don't put ads on it.
+Titles and pictures come from [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability comes from [JustWatch](https://www.justwatch.com), and some upcoming dates from [TVmaze](https://www.tvmaze.com) (CC BY-SA). TMDB and JustWatch data are free for non-commercial use, so don't put ads on it.
 
 Fonts: Young Serif and Carlito, both under the SIL Open Font License. Artwork and code: MIT.

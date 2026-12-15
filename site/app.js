@@ -33,7 +33,8 @@
 
   // ---- choosing
   const isFree = t => (t.where || []).some(w => w.kind === "free");
-  const outOfReach = t => t.where?.length > 0 && t.where.every(w => w.kind === "uk");   // not in the US yet
+  const ukOnly = t => t.where?.length > 0 && t.where.every(w => w.kind === "uk");
+  const outOfReach = t => t.gone || ukOnly(t);          // can't be watched in the US, so never picked for tonight
   const pool = mood => data.titles.filter(t => t.mood === mood && isOut(t) && !outOfReach(t) && !seen.has(t.id));
   function choose(mood) {
     let options = pool(mood);
@@ -116,8 +117,9 @@
   }
   function whereLine(t) {
     const w = t.where || [];
+    if (t.gone) return "Not on a US service right now.";
     if (!w.length) return "";
-    if (outOfReach(t)) return `On ${list(w.map(x => x.name))}, not in the US yet.`;
+    if (ukOnly(t)) return `On ${list(w.map(x => x.name))}, not in the US yet.`;
     return `${w.every(x => x.kind === "rent") ? "To rent on" : "On"} ${list(w.map(x => x.name))}.`;
   }
   function show(mood, t, focus = true) {
@@ -271,7 +273,7 @@
     ["NASA", /\bnasa\b/i], ["Smithsonian", /smithsonian/i]];
   const studio = t => studios.map(([name, rx]) => [name, t.maker.search(rx)]).filter(s => s[1] >= 0).sort((a, b) => a[1] - b[1])[0]?.[0] || "Everyone else";
   const length = t => t.type !== "series" ? 0 : t.episodes && t.episodes <= 6 ? 1 : 2;
-  const service = t => outOfReach(t) ? "Not in the US yet" : t.where?.[0]?.name || "Look it up";
+  const service = t => outOfReach(t) ? "Not in the US" : t.where?.[0]?.name || "Look it up";
 
   // Each way to arrange the list: how to name a title's group, and the order the groups go in.
   const ways = {
@@ -284,7 +286,7 @@
       order: (a, b) => a.name.localeCompare(b.name), sort: (a, b) => sortName(a).localeCompare(sortName(b)) },
   };
   // Grouping by service is only useful once the daily check has filled in where most things stream.
-  if (ready.filter(t => t.where?.length).length > ready.length * .6) ways.Service = { group: service, rest: "Look it up", min: 2 };
+  if (ready.filter(t => t.where?.length).length > ready.length * .6) ways.Service = { group: service, rest: "Look it up", min: 2, last: "Not in the US" };
 
   const heat = [["#5A1D17"], ["#78291C"], ["#963A24"], ["#B24A2C"], ["#CB5630"], ["#F5B82E", "#2A1208"]];
   const moodGround = { Space: ["#1D2B7B"], Nature: ["#BFE3E0", "#1D2B7B"], History: ["#963A24"] };
@@ -308,7 +310,7 @@
       }
     }
     out.forEach(g => g.items.sort(way.sort || newest));
-    return out.sort(way.order || ((a, b) => (a.name === way.rest) - (b.name === way.rest) || b.items.length - a.items.length || a.name.localeCompare(b.name)));
+    return out.sort(way.order || ((a, b) => (a.name === way.last) - (b.name === way.last) || (a.name === way.rest) - (b.name === way.rest) || b.items.length - a.items.length || a.name.localeCompare(b.name)));
   }
 
   const tiles = new Map();          // built once, then moved around

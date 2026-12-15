@@ -3,7 +3,7 @@
 A title can appear up to three times:
   soon     a release date has shown up
   out      it is out today (or was just found, shortly after release)
-  arrived  it was UK only, and has now reached a US service
+  arrived  it was not available in the US at first, and now it is
 
 With BUTTONDOWN_API_KEY set, the email goes to everyone subscribed there.
 Without it, the alert is posted as an issue on the repo, which GitHub emails to the owner.
@@ -11,6 +11,7 @@ Without it, the alert is posted as an issue on the repo, which GitHub emails to 
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -42,6 +43,10 @@ def waiting_for_us(t):
     return not t.get("landed") and bool(t.get("where")) and all(w["kind"] == "uk" for w in t["where"])
 
 
+def nowhere(t):
+    return not t.get("where")
+
+
 def find_news(titles, state):
     """Returns (news, new_state). news is a list of (kind, title)."""
     first = not state.get("sent")
@@ -50,13 +55,17 @@ def find_news(titles, state):
     for t in titles:
         if not has_day(t):
             continue
-        keys = [t["id"], *t.get("also", [])]
+        name = "title:" + re.sub(r"[^a-z0-9]+", "-", t["title"].lower()).strip("-")
+        keys = [t["id"], name, *t.get("also", [])]
         mine = {}
         for k in keys:              # a title keeps its history even if its id changes
             mine.update(sent.get(k, {}))
         date = dt.date.fromisoformat(t["date"])
         age = (TODAY - date).days
-        if age < 0 and "soon" not in mine:
+        if nowhere(t) and "out" not in mine:
+            if age >= 0:                # a festival or cinema release: wait until it can be watched at home
+                mine.update(out=TODAY.isoformat(), waiting=True)
+        elif age < 0 and "soon" not in mine:
             news.append(("soon", t))
             mine["soon"] = TODAY.isoformat()
         elif age >= 0 and "out" not in mine:
@@ -69,7 +78,7 @@ def find_news(titles, state):
             news.append(("arrived", t))
             mine.pop("waiting")
         if mine:
-            sent[t["id"]] = mine
+            sent[t["id"]] = sent[name] = mine
     order = {"out": 0, "arrived": 1, "soon": 2}
     news.sort(key=lambda n: (order[n[0]], n[1]["date"] if n[0] == "soon" else "", n[1]["title"]))
     return news, {"sent": sent}
@@ -83,7 +92,7 @@ def subject(news, first):
     if kind == "soon":
         return f"Coming {day(t['date'], False)}: {t['title']}{more}"
     if kind == "arrived":
-        return f"Now in the US: {t['title']}{more}"
+        return f"Now streaming: {t['title']}{more}"
     today = t["date"] == TODAY.isoformat()
     return f"{'Out today' if today else 'Just out'}: {t['title']}{more}"
 
@@ -109,7 +118,7 @@ def block(kind, t):
 
 
 def write_email(news):
-    heads = {"out": "Out now", "arrived": "New to the US", "soon": "Coming up"}
+    heads = {"out": "Out now", "arrived": "Now streaming", "soon": "Coming up"}
     parts, last = [], None
     for kind, t in news:
         if kind != last:
