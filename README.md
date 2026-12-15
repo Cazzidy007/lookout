@@ -1,0 +1,67 @@
+# Lookout
+
+Nature, space and history documentaries worth your evening.
+
+- **Bored?** Open the site, pick a mood, get one good documentary. Hit "Another one" until something sticks.
+- **Never miss one.** A daily check emails you when a new title gets a release date, and again the day it's out.
+
+Nobody curates it by hand after setup. A script looks for new titles every morning, keeps the good ones and turns the rest away.
+
+## Set it up
+
+1. Create an empty public repo called `lookout` and push these files to the `main` branch.
+2. In the repo, go to **Settings > Pages** and set **Source** to **GitHub Actions**.
+3. Get a free key at [themoviedb.org](https://www.themoviedb.org/settings/api). Then go to **Settings > Secrets and variables > Actions > New repository secret**, name it `TMDB_KEY`, and paste the key.
+4. Go to **Actions > Daily check > Run workflow**.
+
+The site will be at `https://<your-username>.github.io/lookout/`.
+
+Without the key it still works, using only the hand-picked list in `data/curated.json`, with no pictures and no new finds.
+
+## Alerts
+
+Out of the box, alerts are posted as issues on this repo, and GitHub emails them to you.
+
+To let other people subscribe, make a free [Buttondown](https://buttondown.com) account, then:
+
+1. Add your API key as a repository secret named `BUTTONDOWN_API_KEY`.
+2. Put your username in `config.json` under `buttondown_username`. A signup box appears on the site.
+3. Subscribe yourself. Alerts now go through Buttondown instead of GitHub.
+
+## How it decides
+
+All the taste lives in `scripts/rules.py`. A title gets in only if it:
+
+1. is a documentary, and not reality, crime, drama, music or a kids' show
+2. avoids every blocked topic (ancient aliens, true crime, celebrity profiles, treasure hunters and so on)
+3. is clearly about nature, space or history
+4. comes from a trusted maker or channel (BBC Natural History Unit, Silverback, Nat Geo, NOVA and others), or has strong viewer scores
+5. isn't rated poorly once enough people have seen it
+
+Being on Netflix doesn't count for anything on its own. `data/turned-away.txt` lists what was kept out on the last check and why.
+
+To change its mind, edit the lists at the top of `scripts/rules.py`. To add a favorite of your own, add a line to `data/curated.json`.
+
+## The full list
+
+Arrange it by year, studio, mood, length or A to Z, show one mood, search by title, studio or narrator, and tick off what you've seen. Once the daily check knows where most titles stream, an extra "Service" option appears, so you can see what's on the services you pay for.
+
+## The look
+
+Point at a mood and it opens up. Point at a card and it widens. On a phone, tap. Every title has an illustrated cover, drawn in code in `site/covers.js`, and a real photo takes its place once the TMDB key is in.
+
+## Run it on your computer
+
+```
+python scripts/update.py
+python scripts/notify.py --preview
+python -m http.server -d site
+```
+
+Then open http://localhost:8000. It needs Python and nothing else.
+
+## Credits
+
+Titles and pictures come from [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability comes from [JustWatch](https://www.justwatch.com). Both are free for non-commercial use, so don't put ads on it.
+
+Fonts: Young Serif and Carlito, both under the SIL Open Font License. Artwork and code: MIT.

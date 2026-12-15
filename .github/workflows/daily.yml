@@ -1,0 +1,66 @@
+name: Daily check
+
+on:
+  schedule:
+    - cron: "23 12 * * *"   # every morning, 6:23 in Austin (7:23 in summer)
+  workflow_dispatch:        # the "Run workflow" button
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: lookout
+  cancel-in-progress: false
+
+jobs:
+  lookout:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test the rules and alerts
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Look for new documentaries
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+        run: python3 scripts/update.py
+
+      - name: Send alerts
+        id: alerts
+        continue-on-error: true
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 scripts/notify.py
+
+      - name: Save what was found
+        run: |
+          git config user.name "lookout"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data site/data.js
+          git diff --cached --quiet || git commit -m "Daily check, $(date -u +%F)"
+          git pull --rebase --quiet origin main
+          git push --quiet origin HEAD:main
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+      - name: Say so if the alert failed
+        if: steps.alerts.outcome == 'failure'
+        run: |
+          echo "The site is updated, but today's alert did not go out. See the 'Send alerts' step."
+          exit 1
