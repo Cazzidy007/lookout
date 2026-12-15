@@ -51,6 +51,10 @@
   "movie-1798383": {
    "out": "2026-12-15"
   },
+  "movie-1800798": {
+   "out": "2026-12-15",
+   "waiting": true
+  },
   "movie-1826442": {
    "out": "2026-12-15"
   },
@@ -117,6 +121,128 @@
   "the-dinosaurs-2026": {
    "out": "2026-12-15"
   },
+  "title:africa-earth-s-wild-home": {
+   "out": "2026-12-15"
+  },
+  "title:arctic": {
+   "soon": "2026-12-15"
+  },
+  "title:bettany-hughes-lost-worlds-gods-and-myths": {
+   "out": "2026-12-15",
+   "waiting": true
+  },
+  "title:blue-planet-iii": {
+   "out": "2026-12-15"
+  },
+  "title:dolphins-my-close-encounters": {
+   "out": "2026-12-15"
+  },
+  "title:expedition-saving-our-seas": {
+   "out": "2026-12-15"
+  },
+  "title:lion": {
+   "out": "2026-12-15"
+  },
+  "title:lucy-worsley-s-keys-to-the-castle": {
+   "out": "2026-12-15"
+  },
+  "title:nature-american-amazon": {
+   "soon": "2026-12-15"
+  },
+  "title:nature-ballet-of-the-birds": {
+   "soon": "2026-12-15"
+  },
+  "title:nature-christmas-in-the-alps": {
+   "out": "2026-12-15"
+  },
+  "title:nature-humanlike-the-chimps-of-fongoli": {
+   "out": "2026-12-15"
+  },
+  "title:nature-kingdom-of-the-wolverine": {
+   "soon": "2026-12-15"
+  },
+  "title:nature-pangolin-journey-to-freedom": {
+   "soon": "2026-12-15"
+  },
+  "title:nature-tiger-island": {
+   "out": "2026-12-15"
+  },
+  "title:nature-wild-london-with-david-attenborough": {
+   "soon": "2026-12-15"
+  },
+  "title:nova-angkor-hidden-jungle-empire": {
+   "out": "2026-12-15"
+  },
+  "title:nova-asteroids-spark-of-life": {
+   "out": "2026-12-15"
+  },
+  "title:nova-baby-dinos": {
+   "soon": "2026-12-15"
+  },
+  "title:nova-evolution": {
+   "out": "2026-12-15"
+  },
+  "title:nova-ghost-ship-mystery": {
+   "soon": "2026-12-15"
+  },
+  "title:nova-return-to-the-moon": {
+   "out": "2026-12-15"
+  },
+  "title:nova-secrets-of-the-ancient-computer": {
+   "soon": "2026-12-15"
+  },
+  "title:nova-space-wars": {
+   "out": "2026-12-15"
+  },
+  "title:nova-stone-age-masterpiece": {
+   "out": "2026-12-15"
+  },
+  "title:nova-stone-age-temple-mystery": {
+   "out": "2026-12-15"
+  },
+  "title:nova-universe-in-motion": {
+   "soon": "2026-12-15"
+  },
+  "title:nova-viking-grave-mystery": {
+   "soon": "2026-12-15"
+  },
+  "title:ocean-unknown": {
+   "out": "2026-12-15"
+  },
+  "title:secrets-of-the-dead-africa-s-golden-city": {
+   "out": "2026-12-15"
+  },
+  "title:secrets-of-the-dead-china-s-bronze-kingdom": {
+   "out": "2026-12-15"
+  },
+  "title:secrets-of-the-dead-finding-america-s-fallen": {
+   "out": "2026-12-15"
+  },
+  "title:secrets-of-the-dead-raising-lady-liberty": {
+   "out": "2026-12-15"
+  },
+  "title:secrets-of-the-dead-saving-tangier-island": {
+   "out": "2026-12-15"
+  },
+  "title:secrets-of-the-viking-ship-with-bettany-hughes": {
+   "out": "2026-12-15",
+   "waiting": true
+  },
+  "title:shells-shaped-by-nature": {
+   "out": "2026-12-15"
+  },
+  "title:the-dinosaurs": {
+   "out": "2026-12-15"
+  },
+  "title:transparent-earth": {
+   "soon": "2026-12-15"
+  },
+  "title:wilderness-with-simon-reeve-season-2": {
+   "out": "2026-12-15"
+  },
+  "title:wolves-up-close-with-bertie-gregory": {
+   "out": "2026-12-15"
+  },
   "transparent-earth-2027": {
    "soon": "2026-12-15"
   },
@@ -178,11 +304,14 @@
    "out": "2026-12-15"
   },
   "tv-341984": {
-   "out": "2026-12-15",
-   "waiting": true
+   "out": "2026-12-15"
   },
   "tv-343816": {
    "soon": "2026-12-15"
+  },
+  "tv-344434": {
+   "out": "2026-12-15",
+   "waiting": true
   },
   "tv-345781": {
    "out": "2026-12-15"
