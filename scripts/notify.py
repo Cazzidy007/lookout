@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TODAY = dt.date.fromisoformat(os.environ["LOOKOUT_TODAY"]) if os.environ.get("LOOKOUT_TODAY") else dt.date.today()
-SITE = os.environ.get("SITE_URL", "https://cazzidy007.github.io/lookout").rstrip("/")
+SITE = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text("utf-8"))["site_url"].rstrip("/")
 HOME = f"{SITE}/?from=email"     # lets the site know not to ask for an email address again
 LATE = 30        # still worth a "just out" alert if we find it this many days after release
 FIRST_RUN = 45   # the very first email also covers what came out recently
