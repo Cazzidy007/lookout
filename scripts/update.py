@@ -514,7 +514,9 @@ def main():
                 found.append(e)
         # episodes that have scrolled out of the last few seasons stay in the library
         today = {e["id"] for e in episodes}
-        found += [t for t in saved if t["id"].startswith("ep-") and t["id"] not in have | taken | today]
+        for t in saved:
+            if t["id"].startswith("ep-") and t["id"] not in have | taken | today and not any(same(t, o) for o in curated + found):
+                found.append(t)
         print(f"  kept {len(found)}, turned away {len(turned_away)}")
         log = ROOT / "data/turned-away.txt"
         log.write_text("Titles the rules kept out on the last check, and why.\n\n" +
