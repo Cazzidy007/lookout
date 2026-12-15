@@ -29,6 +29,7 @@ Titles the rules kept out on the last check, and why.
 A Beautiful Obsession: blocked topic: football
 A Bird with a Knife: maker not on the trusted list
 A Body in the Basement: wrong kind of show: crime, reality
+A Cat's-Eye View of Japan, season 2027: not clearly nature, space or history
 A Cat's-Eye View of Japan: not clearly nature, space or history
 A Course Called Ireland: wrong kind of show: comedy
 A Deadly Affair: The Pamela Smart Story: wrong kind of show: crime
@@ -69,6 +70,7 @@ America the Beautiful: not clearly nature, space or history
 America's Game: The Super Bowl Champions: blocked topic: football
 America's Test Kitchen From Cook's Illustrated: blocked topic: cooking
 American Martyr: The Stanley Rother Story: not clearly nature, space or history
+American Masters, season 41: blocked topic: musicians
 American Masters: blocked topic: biograph
 American Volcano: Eruption at Mount St. Helens: maker not on the trusted list
 Amongst Men: not clearly nature, space or history
@@ -81,6 +83,7 @@ Andy Goldsworthy in Conversation with Andrew Graham-Dixon: not clearly nature, s
 Animal Battlegrounds: maker not on the trusted list
 Animal Mother: maker not on the trusted list
 Animal Oddballs: blocked topic: oddball
+Animal Park, season 26: blocked topic: safari park
 Animal Park: blocked topic: keepers
 Animals: wrong kind of show: music
 Animas: not clearly nature, space or history
@@ -141,10 +144,12 @@ Boys of Summer: too short
 Boyzone: One for the Road: wrong kind of show: music
 Bradley Walsh's Million Pound Shot: wrong kind of show: drama
 Bradley Walsh: Out of This World: blocked topic: ufos
+Breaking Alcatraz: New Evidence: blocked topic: alcatraz
 Breaking Spencer Matthews: not clearly nature, space or history
 Breaking the Barriers: India's Race to Glory: not clearly nature, space or history
 Brit Cops: not clearly nature, space or history
 Britain's Countryside Killers: wrong kind of show: crime
+Britain's Favourite..., season 2026: blocked topic: celebrit
 Britain's Forgotten Girls: wrong kind of show: crime, tv movie
 Britain's TikTok Murder: wrong kind of show: crime
 Bryan Adams and Friends: A Great Big Holiday Jam: not clearly nature, space or history
@@ -161,6 +166,7 @@ CMA Presents I Will Always Love You: A Celebration of Dolly Parton: wrong kind o
 COLECTIVO: The First Year: too short
 CONTACT: too short
 Call the Bailiffs: not clearly nature, space or history
+Calvin Klein: Inside Out: maker not on the trusted list
 Calvin Klein: Inside Out: not clearly nature, space or history
 Cameron Winter at Carnegie Hall: wrong kind of show: music
 Cantona: not clearly nature, space or history
@@ -205,6 +211,8 @@ Core Kyoto: season 14 of a long-running show
 Cosmic Disclosure: blocked topic: conspirac
 Cosmic Symphony: blocked topic: musicians
 Countdown to Disaster: not clearly nature, space or history
+Countryfile, season 39: not clearly nature, space or history
+Court Cam, season 10: not clearly nature, space or history
 Court Cam: wrong kind of show: crime, reality
 Craft in America: not clearly nature, space or history
 Crime Beat: wrong kind of show: crime, reality
@@ -213,6 +221,7 @@ Crime and Punishment in America: not clearly nature, space or history
 Crimewatch Caught: wrong kind of show: crime
 Critical Condition: not clearly nature, space or history
 Crown of Deceit: Inside the Miss Universe Scandal: blocked topic: contestants
+Cruising Paradise: Above & Below Deck, season 2: not clearly nature, space or history
 Cruising Paradise: Above & Below Deck: not clearly nature, space or history
 Cunk on Cinema: wrong kind of show: comedy
 Customer Wars: wrong kind of show: reality
@@ -283,6 +292,7 @@ England 'Til I Die: not clearly nature, space or history
 Eons: Life and Death on Pangea: not clearly nature, space or history
 Epic History TV: season 12 of a long-running show
 Epicly Later'd: not clearly nature, space or history
+Epstein: Secrets, Power And Lies: not clearly nature, space or history
 Epstein: Secrets, Power and Lies - with Emily Maitlis: wrong kind of show: crime, news
 Escaping Idi Amin: wrong kind of show: crime
 Estate of Mind: wrong kind of show: comedy
@@ -311,6 +321,7 @@ Final Cut: not clearly nature, space or history
 Finding Britain’s Slave Traders with David Olusoga: not clearly nature, space or history
 Finding Faith: too short
 Finding Happy: maker not on the trusted list
+Finding Your Roots with Henry Louis Gates Jr., season 13: not clearly nature, space or history
 Finding Your Roots: blocked topic: celebrit
 Fire Guardians: Final Flight: not clearly nature, space or history
 First Comes Love: Nakabingwit: wrong kind of show: comedy, romance
@@ -381,6 +392,7 @@ Heart of Light: Eleven Songs for Fiji: wrong kind of show: drama
 Heat Eaters: wrong kind of show: comedy, reality, talk
 Heavy Weekend with Jake Hanrahan: not clearly nature, space or history
 Heavy is the Crown: not clearly nature, space or history
+Here Come the Irish, season 3: blocked topic: football
 Here Come the Irish: wrong kind of show: reality
 Heritage Minutes: not clearly nature, space or history
 Highland Cops: wrong kind of show: reality
@@ -420,6 +432,7 @@ Inside Dogs: not clearly nature, space or history
 Inside M&S: not clearly nature, space or history
 Inside Sydney Fish Market: not clearly nature, space or history
 Inside the Bomb Squad: Zero Hour: wrong kind of show: reality
+Inside the College Football Playoff, season 8: blocked topic: football
 Inside the Factory: not clearly nature, space or history
 Inside the Four Seasons: Park Lane: not clearly nature, space or history
 Inside the Langham: Britain's First Grand Hotel: blocked topic: chefs
@@ -460,6 +473,7 @@ Just One Before I Die: blocked topic: championship
 KICK: blocked topic: olympic
 KISS: End of The Road - The Documentary: wrong kind of show: music
 KPop Demon Hunters: The Journey: not clearly nature, space or history
+Kaleb Off The Farm: not clearly nature, space or history
 Kaleb Off the Farm: not clearly nature, space or history
 Karen Williams: I Had To Laugh: not clearly nature, space or history
 Katy Perry: The Lifetimes Tour – Live from Paris: wrong kind of show: music
@@ -474,6 +488,7 @@ Kinomania: The Beginning: too short
 Kirstie's Handmade Christmas: not clearly nature, space or history
 Knife Edge: Chasing Michelin Stars: blocked topic: chefs
 Knife: The Attempted Murder of Salman Rushdie: not clearly nature, space or history
+Knight Rider: Declassified: not clearly nature, space or history
 Kordell Stewart / Slash & Burn: blocked topic: football
 LINKIN PARK: UNSHATTER: wrong kind of show: music
 LOOT: A Story of Crime and Redemption: wrong kind of show: crime
@@ -562,6 +577,7 @@ Mysteries Unearthed with Danny Trejo: wrong kind of show: reality
 Mysteries from Above: season 5 of a long-running show
 Mysterious Islands: wrong kind of show: reality
 Mysterious Origins: The World's First Humans: not clearly nature, space or history
+Mystery Files, season 6: not clearly nature, space or history
 Mystery Files: wrong kind of show: comedy, crime, reality
 Mythland: blocked topic: ufos
 NAZA: not clearly nature, space or history
@@ -606,6 +622,7 @@ Once Upon a Time in Harlem: not clearly nature, space or history
 Once Upon a Time in Jersey: not clearly nature, space or history
 One Born Every Minute: wrong kind of show: reality
 One More Time: not clearly nature, space or history
+One Night in Idaho: The College Murders, season 2: not clearly nature, space or history
 One Night in Idaho: blocked topic: true crime
 One in a Million: not clearly nature, space or history
 One with the Blood: not clearly nature, space or history
@@ -768,6 +785,7 @@ Still Night, Burning House: not clearly nature, space or history
 Stolen Babies: not clearly nature, space or history
 Stories That Made Us with George Stroumboulopoulos: not clearly nature, space or history
 Storyville: not clearly nature, space or history
+Strange Fortunes with Kevin Bacon: not clearly nature, space or history
 Street Cops: Catching the Yobs: not clearly nature, space or history
 Stress Test: wrong kind of show: comedy
 Strip the Cosmos: season 5 of a long-running show
@@ -802,6 +820,7 @@ The Ballad of Lieutenant Dan: not clearly nature, space or history
 The Banana Ball Film: wrong kind of show: music
 The Biggest Little Farm: wrong kind of show: reality
 The Bodies on the Bridge: wrong kind of show: crime
+The Body at the Mansion: not clearly nature, space or history
 The Body at the Mansion: wrong kind of show: crime
 The Book That Changed My Life: not clearly nature, space or history
 The Boy Who Stole Billions: wrong kind of show: crime
@@ -984,6 +1003,7 @@ Unspoken Bond: not clearly nature, space or history
 Unspun World with John Simpson: wrong kind of show: news, talk
 Untold Mr. T: I Pity the Fool: not clearly nature, space or history
 Untold Raygun: Breaking Badly: blocked topic: olympics
+Untold, season 8: blocked topic: basketball
 Untold: One Giant Upset: blocked topic: championship
 Untold: The Testimony of Vince Young: blocked topic: football
 Vanity Fair: Notorious: wrong kind of show: crime
