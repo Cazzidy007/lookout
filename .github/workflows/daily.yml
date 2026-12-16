@@ -2,7 +2,12 @@ name: Daily check
 
 on:
   schedule:
-    - cron: "23 12 * * *"   # every morning, 6:23 in Austin (7:23 in summer)
+    # GitHub's timer sometimes skips a slot, so there are five. The first one that runs does the day's work, the rest stop at once.
+    - cron: "23 12 * * *"   # 6:23 in the morning in Austin (7:23 in summer)
+    - cron: "37 13 * * *"
+    - cron: "8 15 * * *"
+    - cron: "19 19 * * *"
+    - cron: "14 22 * * *"
   workflow_dispatch:        # the "Run workflow" button
     inputs:
       sample:
@@ -23,7 +28,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  today:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.look.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Has today's check been done already?
+        id: look
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(cat data/last-check.txt 2>/dev/null)" = "$(date -u +%F)" ]; then
+            echo "Already done today."; echo "todo=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "todo=yes" >> "$GITHUB_OUTPUT"
+          fi
+
   lookout:
+    needs: today
+    if: needs.today.outputs.todo == 'yes'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -47,6 +71,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/notify.py
+          date -u +%F > data/last-check.txt
           if [ "${{ inputs.sample || contains(github.event.head_commit.message, '[sample]') }}" = "true" ]; then python3 scripts/notify.py --sample; fi
 
       - name: Save what was found
