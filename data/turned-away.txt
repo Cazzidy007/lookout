@@ -369,6 +369,7 @@ Forensics: Murder Scene: not clearly nature, space or history
 Forged in Foxborough: blocked topic: football
 Formula 1: Drive to Survive: blocked topic: championship
 Fossilist: maker not on the trusted list
+Fosters Inflatables: wrong kind of show: kids
 Four Corners: wrong kind of show: news
 Four Down: wrong kind of show: drama
 Four Heavenly Kings: An Interview with Takahisa Zeze: too short
@@ -457,7 +458,6 @@ I Was Actually There: not clearly nature, space or history
 I'm Chris Hansen: maker not on the trusted list
 IMSA: Win the Weekend: blocked topic: behind the scenes
 ITV Exposure: not clearly nature, space or history
-Ian Fleming and the Curse of James Bond: not clearly nature, space or history
 Ice Airport Alaska: wrong kind of show: reality
 Ice Road Rescue: wrong kind of show: drama, reality
 Ice Women: maker not on the trusted list
@@ -498,7 +498,6 @@ Japan Railway Journal: not clearly nature, space or history
 Japan's Top Inventions: blocked topic: behind the scenes
 Japan's Wild Side: maker not on the trusted list
 Japanology Plus mini: not clearly nature, space or history
-Jay & Pamela: wrong kind of show: reality
 Jazz Suave: wrong kind of show: music
 Jazz: blocked topic: singer
 Jet Lag: The Game - Hide + Seek Italy: wrong kind of show: comedy
@@ -577,7 +576,6 @@ Love You to Death: wrong kind of show: crime
 Love on the Spectrum: wrong kind of show: reality
 Love, Rendered: too short
 Lovebox: not clearly nature, space or history
-M6NIFESTGIRLS: wrong kind of show: reality
 MEGASTORM: not clearly nature, space or history
 MELANIA the Series: blocked topic: election
 MOURINHO: blocked topic: football
@@ -694,6 +692,7 @@ Our Farm Next Door: Amanda, Clive and Kids: not clearly nature, space or history
 Our Julie: blocked topic: hollywood
 Our Planet: Behind the Scenes: blocked topic: behind the scenes
 Our Scottish Hotel: wrong kind of show: reality
+Our Yorkshire Pub Rescue with Jon Richardson: not clearly nature, space or history
 Outposts: Nothing Here Is Yours: too short
 Overkill: What Happened to Todd Stermer?: wrong kind of show: crime
 PBS Space Time: wrong kind of show: talk
@@ -1000,10 +999,8 @@ The Sacred & The Profane: wrong kind of show: talk
 The Sami Song of Survival: Indigenous Activism on the Northern Frontier: not clearly nature, space or history
 The Search for Leah Croucher: A Parent's Nightmare: not clearly nature, space or history
 The Secret Lives of Mormon Wives: wrong kind of show: reality
-The Secret of Skinwalker Ranch: wrong kind of show: reality
 The Serial Killer Connection: wrong kind of show: crime
 The Shark That Roared: blocked topic: making of
-The Shipwreck and the Ancient Computer: not a documentary
 The Sickling: not clearly nature, space or history
 The Siege of Paradise: not clearly nature, space or history
 The Sixty Year Mission: How Star Trek Changed Television and the World: not clearly nature, space or history
@@ -1115,7 +1112,7 @@ View from the Floor: not clearly nature, space or history
 Vincent Price: What Keeps Us Alive: blocked topic: hollywood
 WWE: Unreal: blocked topic: behind the scenes
 Walk & Talk: The Doc: too short
-Walking in Circles: Shinjuku with Hisayasu Sato: Part 5: too short
+Walking in Circles: Shinjuku with Hisayasu Satô: Part 5: too short
 Wallis Simpson: blocked topic: biograph
 Warplane Workshop: wrong kind of show: reality
 Wartime Farm: wrong kind of show: reality
@@ -1130,7 +1127,6 @@ Weekend Adventure: wrong kind of show: reality
 Weird History - Timeline: season 6 of a long-running show
 Welcome to Earth: on the never list
 Welcome to the Family: The Murder of Dan Markel: wrong kind of show: crime
-West Harbour Heroes: wrong kind of show: reality
 What Can You Hear?: wrong kind of show: comedy, drama
 What Do You Wanna Talk About? With Cody Rhodes: wrong kind of show: reality, talk
 What Love Builds: wrong kind of show: music
@@ -1171,5 +1167,6 @@ Yves Saint Laurent: The Hamish Bowles Collection: too short
 Zero Intention of Living Quietly: not clearly nature, space or history
 fern.: not clearly nature, space or history
 i. exists: too short
+images and consumption: not clearly nature, space or history
 prague, with and without my grandmother: too short
 the eternal sunshine diaries: the making of the tour: wrong kind of show: music
