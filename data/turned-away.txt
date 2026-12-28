@@ -2,6 +2,7 @@ Titles the rules kept out on the last check, and why.
 
 'Around the Room' with the cast of Avengers: Doomsday: too short
 1 in 2: not clearly nature, space or history
+10 Years of Resistance at Sea: not clearly nature, space or history
 120 Hours Behind Bars: wrong kind of show: reality
 14TH: maker not on the trusted list
 2.6 Seconds: Death in the Outback: wrong kind of show: crime
@@ -17,7 +18,6 @@ Titles the rules kept out on the last check, and why.
 9/11 Tribute in Light: Live from Lower Manhattan: not clearly nature, space or history
 9/11: Days That Shocked the World: maker not on the trusted list
 9/11: One Day in America: not clearly nature, space or history
-9/11: The Unseen Footage: maker not on the trusted list
 9/11: United We Stand -- 25 Years Later: not clearly nature, space or history
 911: Did the Killer Call?: wrong kind of show: crime
 999: On the Front Line: not clearly nature, space or history
@@ -31,7 +31,7 @@ A FATHER FIGURE: wrong kind of show: music
 A Hever Castle Christmas: blocked topic: behind the scenes
 A House Through Time: blocked topic: the making of
 A Killer Story: wrong kind of show: crime
-A Life Aloft: too short
+A Little Story About Forever: too short
 A Man's World - The Heidi Fleiss Story: not clearly nature, space or history
 A Mirror Image: An Interview with Hisayasu Satô: too short
 A New Life in the Sun: Where Are They Now?: not clearly nature, space or history
@@ -42,6 +42,7 @@ ANIME MANGA EXPLOSION: not clearly nature, space or history
 Aaj: wrong kind of show: crime, drama
 Above Suspicion: Killer in Uniform: not clearly nature, space or history
 Abstract: The Art of Design: not clearly nature, space or history
+Adobe Must Die.: not clearly nature, space or history
 Adore Him: wrong kind of show: drama
 Afraid of Water: An Interview with Kiyomi Ito: too short
 After the First 48: wrong kind of show: drama
@@ -60,19 +61,15 @@ Alone on the Torre: not clearly nature, space or history
 Altered Perspective: An Interview with Simon Kumai: too short
 Always Lalisa: wrong kind of show: music
 America the Beautiful: not clearly nature, space or history
-America's Game: The Super Bowl Champions: blocked topic: football
 America's Test Kitchen From Cook's Illustrated: blocked topic: cooking
 American Baby: not clearly nature, space or history
 American Masters: blocked topic: biograph
-American Voices 2026: blocked topic: elections
 Amongst The Trees: wrong kind of show: drama
-An Evening With Olivia Rodrigo: too short
 Analog: not clearly nature, space or history
 Anatomy of Indifference: not clearly nature, space or history
 Ancient Rome: The Rise and Fall of an Empire: on the never list
 And Damn He Could Play: wrong kind of show: music
 Andrew Tate: Toxic Empire: wrong kind of show: crime
-Andy Goldsworthy in Conversation with Andrew Graham-Dixon: blocked topic: behind the scenes
 Animal Battlegrounds: maker not on the trusted list
 Animal Mother: maker not on the trusted list
 Animal Oddballs: blocked topic: oddball
@@ -84,7 +81,6 @@ Antiques Roadshow: not clearly nature, space or history
 Archive X: Unexplained Phenomena: blocked topic: paranormal
 Archives from Hell: The Making of Demo_N: wrong kind of show: horror
 Arctic Solitaire: too short
-Argonauts at the End of History: maker not on the trusted list
 Arnold: blocked topic: life and career
 As Far Back As I Can Remember... The Story of Goodfellas: not clearly nature, space or history
 Asake: In God We Trust: wrong kind of show: music
@@ -105,7 +101,6 @@ Awkwafina: The Unlikely Cook: blocked topic: hollywood
 BBC Proms: not clearly nature, space or history
 BORN SEXY YESTERDAY: Decoding the Enigma of Beauty: wrong kind of show: crime, drama
 BOSAI: Science that Can Save Your Life: not clearly nature, space or history
-BURD: too short
 Baby Animals Down Under: maker not on the trusted list
 Back Roads: not clearly nature, space or history
 Back to the Beginning: Ozzy's Final Bow: wrong kind of show: music
@@ -121,6 +116,7 @@ Barbara Forever: not clearly nature, space or history
 Barn Family: not clearly nature, space or history
 Baseball: not clearly nature, space or history
 Battle Lines: The 1926 Army-Navy Game: wrong kind of show: tv movie
+Be Brave: blocked topic: biograph
 Beckham: blocked topic: football
 Becoming Bird: too short
 Beechgrove Garden: not clearly nature, space or history
@@ -137,12 +133,16 @@ Beyond the Bleachers: not clearly nature, space or history
 Bill Bailey's Korea: not clearly nature, space or history
 Bill Moyers: A Story Worth Telling: not clearly nature, space or history
 Billy Bob Thornton Presents: The Mayflower: wrong kind of show: drama
+Billy Bragg: Which Side Are You On?: wrong kind of show: music
 Black Eyes: too short
 Black Zombie: wrong kind of show: horror
+Blank Patterns: too short
+Bleeding Hearts: wrong kind of show: music
+Blood in the Frame: too short
 Bloomin' Octopus!: too short
 Boatbuilders: not clearly nature, space or history
 Body Cam: wrong kind of show: crime, reality
-Bollywood Dance U: not a documentary
+Bollywood Dance U: blocked topic: celebrit
 Bomarzo Tremor: too short
 Booked: First Day In: wrong kind of show: crime, reality
 Boyzone: One for the Road: wrong kind of show: music
@@ -180,23 +180,24 @@ Capturing Bigfoot: blocked topic: bigfoot
 Carl Sagan: We Are Made of Star Stuff: blocked topic: biograph
 Carlo Acutis: The Millennial Saint: not clearly nature, space or history
 Carpetgate: wrong kind of show: comedy, crime
+Carrot Snowmen: wrong kind of show: drama
 Carter Country: blocked topic: presidential campaign
 Cassie Workman is Witchy AF: wrong kind of show: comedy, talk
 Catching Pinecones: maker not on the trusted list
 Catfish Murders: wrong kind of show: crime
 Cause of Death: not clearly nature, space or history
 Caustics: not clearly nature, space or history
-Cecilia,  una luz de mañana: wrong kind of show: music
 Celebrity Yorkshire Auction House: wrong kind of show: reality
 Celine Dion: I Will Go On: not clearly nature, space or history
+Changing of the Guard: blocked topic: championship
 Chase: A Documentary: wrong kind of show: comedy, drama, music
 Chasing Impossible: The Full Story of Los Ratones: blocked topic: behind the scenes
-Chasing Midnight 2: not clearly nature, space or history
 Cheap Irish Homes: not clearly nature, space or history
 Check-In To Murder: wrong kind of show: crime
 Chef's Table: France: blocked topic: chef
 Chef's Table: blocked topic: chef
 Chicago Stories: not clearly nature, space or history
+Children of The Wicker Man: wrong kind of show: horror
 Chilean Mine Rescue: Race Against Time: not clearly nature, space or history
 Choir of Hard Knocks: A New Chorus: not clearly nature, space or history
 Christmas in the Alps: maker not on the trusted list
@@ -209,7 +210,6 @@ Classic Movies: Iconic Scenes: not clearly nature, space or history
 Classic Movies: The Story Of: blocked topic: behind the scenes
 Clickbait Clinic with Stacey Dooley: blocked topic: wellness
 Clown Panic: not clearly nature, space or history
-Coal’s Human Cost: not clearly nature, space or history
 Cobra Mist: CIA, Seals & Orford: blocked topic: behind the scenes
 Cocaine Cowboys: blocked topic: smuggl
 Conan O'Brien Must Go: wrong kind of show: comedy
@@ -245,7 +245,6 @@ Cunk on...: wrong kind of show: comedy
 Customer Wars: wrong kind of show: reality
 Cutlers Court: not clearly nature, space or history
 Cycle Around Japan: not clearly nature, space or history
-DEATHMATCH: blocked topic: wrestling
 DESIGN × STORIES: not clearly nature, space or history
 DIY SOS: The Big Build Ireland: not clearly nature, space or history
 DIY SOS: not clearly nature, space or history
@@ -266,7 +265,9 @@ David Walliams: Power and Silence: wrong kind of show: crime, tv movie
 Day Pass: not clearly nature, space or history
 Deadly 60: not clearly nature, space or history
 Deadly Women 2.0: wrong kind of show: crime
-Dear Lara: not clearly nature, space or history
+Dealers of Hate: not clearly nature, space or history
+Dear Henry: Our Fight for Justice: wrong kind of show: crime
+Deathmatch: blocked topic: wrestling
 Decades in Sports: blocked topic: championship
 Decision 2026: Battle for Control of Congress: blocked topic: elections
 Deep Water Secrets: not clearly nature, space or history
@@ -296,8 +297,11 @@ Donncha's Away Games: wrong kind of show: comedy, reality
 Doula: A True Crime: blocked topic: true crime
 Down to Earth with Zac Efron: blocked topic: wellness
 Downstairs Rock: wrong kind of show: music
+Dr Ann's Secret Lives, season 2: maker not on the trusted list
 Dr Ann's Secret Lives: not clearly nature, space or history
+Dr Karl's How Things Work, season 3: not clearly nature, space or history
 Dr Karl's How Things Work: not clearly nature, space or history
+Dreamrime: too short
 Dreams of a Sleeping Dragon: too short
 Drink Coffee, Talk Fast: A Documentary About Gilmore Girls: blocked topic: the making of
 Drugs, Inc.: wrong kind of show: crime
@@ -308,7 +312,6 @@ Edward Said: Between Worlds: not clearly nature, space or history
 Emergency 24/7: not clearly nature, space or history
 Emily in Paris: A Series Retrospective: too short
 Encounters of Journeys: maker not on the trusted list
-England 'Til I Die: not clearly nature, space or history
 Enough: not clearly nature, space or history
 Epic History TV: season 12 of a long-running show
 Epstein: Secrets, Power and Lies - with Emily Maitlis: wrong kind of show: crime, news
@@ -321,6 +324,7 @@ Everest: The Other Side: blocked topic: intimate portrait
 Every Shift: blocked topic: behind the scenes
 Everything Happens All the Time: not clearly nature, space or history
 Everything Will Be Totally Fine: too short
+Evil Lives Here, season 20: not clearly nature, space or history
 Expedition Unknown: wrong kind of show: reality
 Explore Freedom: not clearly nature, space or history
 Eye Investigations: wrong kind of show: news
@@ -345,6 +349,7 @@ Finding Your Roots: blocked topic: celebrit
 Fire Guardians: Final Flight: not clearly nature, space or history
 Fire Within: not clearly nature, space or history
 Fires of Kuwait: too short
+First Dates Ireland: wrong kind of show: reality
 First Five: blocked topic: basketball
 First Timers: not clearly nature, space or history
 Fleetwood Mac: The Chain: wrong kind of show: music
@@ -357,6 +362,7 @@ Forensics: Murder Scene: not clearly nature, space or history
 Forged in Foxborough: blocked topic: football
 Forgotten War: maker not on the trusted list
 Formula 1: Drive to Survive: blocked topic: championship
+Forward: not clearly nature, space or history
 Fossilist: maker not on the trusted list
 Fosters Inflatables: wrong kind of show: kids
 Four Corners: wrong kind of show: news
@@ -368,6 +374,7 @@ Frontline: wrong kind of show: news
 Full Circle: The First All Black Everest Ascent: not clearly nature, space or history
 Full Moon Rising: The Charles Band Story: blocked topic: life and career
 Funny Money: The Dane Cook Story: blocked topic: comedian
+Funny: The Documentary: wrong kind of show: comedy
 GRAND SUMO Highlights: not clearly nature, space or history
 Gail: not clearly nature, space or history
 Game Day Murders: wrong kind of show: crime
@@ -380,12 +387,11 @@ George Clarke's Amazing Spaces: First Home: wrong kind of show: reality
 George Michael: The Faith Tour: wrong kind of show: music
 George Poveromo's World of Saltwater Fishing, season 7: not clearly nature, space or history
 Get Huge: Looksmaxxing to Death: blocked topic: influencer
-Ghosts: Inside The Movie: blocked topic: the making of
 Ghuza da Sher: blocked topic: biograph
 Give Me the Ball!: not clearly nature, space or history
+Glacier's Requiem: too short
 Global Eye, season 2027: not clearly nature, space or history
 Global Eye: wrong kind of show: news
-Go Deep: The DeSean Jackson Story: blocked topic: football
 Golden Rivals: Canada vs USA: blocked topic: olympic
 Good Luck, Kid: too short
 Goon World: not clearly nature, space or history
@@ -401,7 +407,6 @@ Great Performances: wrong kind of show: comedy, drama
 Griff Across the Alps: wrong kind of show: reality
 Ground Game: The Election of Zohran Mamdani: blocked topic: election
 Growth: wrong kind of show: comedy
-Guerrilla Filmmaker: not clearly nature, space or history
 Half as Interesting: blocked topic: quirk
 Hanging by a Wire: not clearly nature, space or history
 Happy Birthday!: An Interview with Hisayasu Satô: too short
@@ -413,6 +418,7 @@ Hazardous History with Henry Winkler: maker not on the trusted list
 He Said, She Said: Till Death Do Us Part: not clearly nature, space or history
 Headspace Guide to Meditation: not clearly nature, space or history
 Heal with The Princess of Wales: too short
+Heart of Light: Eleven Songs for Fiji: wrong kind of show: drama
 Heat Eaters: wrong kind of show: comedy, reality, talk
 Heavy Weekend with Jake Hanrahan: not clearly nature, space or history
 Hells Angels: At War: wrong kind of show: crime
@@ -420,6 +426,7 @@ Hemingway: blocked topic: biograph
 Here Come the Irish: wrong kind of show: reality
 Heritage Minutes: not clearly nature, space or history
 Heroic: Sabin Howard Sculpts the National WWI Memorial: blocked topic: wrestling
+High Ground: wrong kind of show: drama
 Highland Cops: wrong kind of show: reality
 History Buffs: wrong kind of show: news
 History's Greatest Mysteries: season 7 of a long-running show
@@ -446,6 +453,7 @@ How the Tudors Lost Their Heads: maker not on the trusted list
 How to Change Your Mind: not clearly nature, space or history
 How to Change the World: not clearly nature, space or history
 How to Clean a House in 10 Easy Steps: not clearly nature, space or history
+Humboldt: blocked topic: life expectancy
 I Killed a Paedophile: wrong kind of show: crime, tv movie
 I Want To Kill My Boss: blocked topic: murder case
 I Was Actually There: not clearly nature, space or history
@@ -459,7 +467,6 @@ In the Bush with Malcolm Douglas: not clearly nature, space or history
 In the Eye of the Storm: wrong kind of show: drama
 Independent Lens: not clearly nature, space or history
 Infinity Disclosed: blocked topic: ufo
-Inflation Point: too short
 Inside Aunt Bessie's at Christmas: blocked topic: behind the scenes
 Inside Dogs: not clearly nature, space or history
 Inside M&S: blocked topic: behind the scenes
@@ -469,16 +476,13 @@ Inside the College Football Playoff: blocked topic: football
 Inside the Factory: not clearly nature, space or history
 Inside the Four Seasons: Park Lane: not clearly nature, space or history
 Inside the Mind of a Cat: blocked topic: veterinar
-Inside the mind of Karl Ove Knausgård: too short
 Instadocs: AI Gone Wild: too short
 Instadocs: Jane Doe v. Cornell: too short
 Instadocs: The Decoy Plane: too short
 Into the Fire: The Lost Daughter: wrong kind of show: crime
 Into the Kitchen: blocked topic: chefs
 Invisible Imagination: not clearly nature, space or history
-Invisible Injuries: not clearly nature, space or history
 It Followed Me Home: wrong kind of show: reality
-Iyanla: The Inside Fix: wrong kind of show: drama, reality
 J-MELO: not clearly nature, space or history
 JAŸ-Z in 8: not clearly nature, space or history
 Jackie Robinson: not clearly nature, space or history
@@ -508,6 +512,7 @@ Journeys in Japan: not clearly nature, space or history
 Joy of Joys: wrong kind of show: music
 Judge Judy: Unfiltered, Unforgettable: blocked topic: biograph
 Just One Before I Die: blocked topic: championship
+KELLY: not clearly nature, space or history
 KISS: End of The Road - The Documentary: wrong kind of show: music
 KISS: End of the Road: not clearly nature, space or history
 Kaleb Off The Farm: not clearly nature, space or history
@@ -515,6 +520,7 @@ Kaleb Off the Farm: not clearly nature, space or history
 Katy Perry: The Lifetimes Tour – Live from Paris: wrong kind of show: music
 Kenny: The Marxist Who Would Be Mayor: not clearly nature, space or history
 Kevin McCloud's Classic Car Road Trips: not clearly nature, space or history
+Keynes, His Life and Work: not clearly nature, space or history
 Kikuyu Land: not clearly nature, space or history
 Kill Harry: too short
 Kill. Bury. Print.: wrong kind of show: drama
@@ -523,7 +529,6 @@ Kinship: not clearly nature, space or history
 Kirstie's Handmade Christmas: not clearly nature, space or history
 Knife Edge: Chasing Michelin Stars: blocked topic: chefs
 Knife: The Attempted Murder of Salman Rushdie: not clearly nature, space or history
-Knight Rider: Declassified: blocked topic: behind the scenes
 Kordell Stewart / Slash & Burn: blocked topic: football
 Kylie: blocked topic: pop star
 LA Transit: blocked topic: hollywood
@@ -535,7 +540,6 @@ Labeled: not clearly nature, space or history
 Ladies and Gentlemen, Brian Mulroney: not clearly nature, space or history
 Land of the Hamaca: too short
 Larry's Movie: too short
-Last Night in Town: The Birmingham Squadron's Goodbye: blocked topic: basketball
 Last Seen On Holiday: wrong kind of show: crime
 Late Night Law: not clearly nature, space or history
 League of Legends Worlds 26 - Finals in Cinema: wrong kind of show: music
@@ -558,6 +562,7 @@ Lizzie Borden: 40 Whacks: not clearly nature, space or history
 Lomu: not clearly nature, space or history
 Long Lost Family: not clearly nature, space or history
 Long Way Down: not clearly nature, space or history
+Long Way Home: not clearly nature, space or history
 Lost Treasures of Egypt: season 7 of a long-running show
 Lost and Found in the Lakes: wrong kind of show: reality
 Louis Theroux's Weird Weekends: not clearly nature, space or history
@@ -575,7 +580,6 @@ Major Crimes Unit: blocked topic: kidnap
 Make Work: not clearly nature, space or history
 Making Magic: blocked topic: behind the scenes
 Making Marie Antoinette: blocked topic: making of
-Making The Mosquito Bowl: blocked topic: football
 Making a Murderer: wrong kind of show: crime
 Mallory Reimagined: too short
 Mammals: Life before Dinosaurs: maker not on the trusted list
@@ -609,7 +613,6 @@ Mind of a Predator: maker not on the trusted list
 Misfit Mentor: wrong kind of show: music
 Miss Representation: Rise Up: not clearly nature, space or history
 Missing Mikelle: not clearly nature, space or history
-Mission Alaska: To the Ends of the Earth: maker not on the trusted list
 Monsters Inside Me: not clearly nature, space or history
 Monsters of God: blocked topic: smuggl
 Monsters: The Truth Behind the Myths: not clearly nature, space or history
@@ -628,6 +631,7 @@ Murder: Suspect No.1: wrong kind of show: crime
 Musk. Check One Two: too short
 Musk: blocked topic: biograph
 Muster Dogs: not clearly nature, space or history
+Mutiny on the Boundary: not clearly nature, space or history
 My Favorite Murder: wrong kind of show: crime
 My Grandmother’s Sketchbook: Under Mont Blanc: too short
 My Life As Roger Moore: not clearly nature, space or history
@@ -643,8 +647,6 @@ Mythland: blocked topic: ufos
 NASCAR: The IMAX Experience: not clearly nature, space or history
 NAZA: not clearly nature, space or history
 NFL Hometown Eats: wrong kind of show: reality
-NINJA TRUTH: not clearly nature, space or history
-NITROUS - Engineered On The Road: wrong kind of show: music
 Natural World: season 39 of a long-running show
 Nature's Weirdest Events: season 5 of a long-running show
 Naturewatch: not clearly nature, space or history
@@ -655,13 +657,13 @@ New York: maker not on the trusted list
 Nightmares of Nature: on the never list
 Nightshift – Kurzgesagt After Dark: maker not on the trusted list
 No More Punk Time: wrong kind of show: music
-No Use Crying Over: No Use Crying Over Spilt Beer: wrong kind of show: comedy, drama
 No Way Out: not clearly nature, space or history
 Norm: The Tale of Norm Macdonald: blocked topic: life and career
 Norway Gourmet With Justine Schofield: not clearly nature, space or history
 Nuisance Bear: maker not on the trusted list
 OJ Unseen: Exploitation of Evil: wrong kind of show: crime
 OJ's Accomplice: wrong kind of show: crime
+OJ’s Accomplice: wrong kind of show: crime
 ONE PIECE BONUS CONTENT: blocked topic: behind the scenes
 OOBAH: Scams for a Better Tomorrow: wrong kind of show: comedy
 Oasis: Don't Look Back in Anger: wrong kind of show: music
@@ -709,6 +711,7 @@ Pawn Stars: Best Of: blocked topic: pawn star
 Peaking: Psychedelics and the Pursuit of Happiness: not clearly nature, space or history
 Peelers: The PSNI for Real: wrong kind of show: crime
 People You Should Know: not clearly nature, space or history
+Perfect Circle (this is not an R.E.M. documentary): wrong kind of show: music
 Pete Townshend: Behind Blue Eyes: wrong kind of show: music
 Pete Wicks: For Dogs’ Sake: not clearly nature, space or history
 Peter Is Here: Discovering the Origins: maker not on the trusted list
@@ -716,6 +719,7 @@ Pilates Returns to Life: not clearly nature, space or history
 Plane Crash Recreated: not clearly nature, space or history
 Planet Earth: A Celebration: blocked topic: rapper
 Plein: not clearly nature, space or history
+Plonternish: wrong kind of show: comedy, drama
 Pole to Pole: not clearly nature, space or history
 Police Interceptors: wrong kind of show: crime, reality
 Police: Suspect No.1: wrong kind of show: crime
@@ -730,7 +734,6 @@ Presenting Dita Von Teese: not clearly nature, space or history
 Primetime Preacher$: not clearly nature, space or history
 Prince: 3121 Las Vegas Live: wrong kind of show: music
 Priyanka! What's My Name?: not clearly nature, space or history
-Pro Casual: not clearly nature, space or history
 Prosecuting Evil with Kelly Siegler: wrong kind of show: crime
 Prue Leith's Cotswold Kitchen: not clearly nature, space or history
 Prue and Sandi's South African Adventure: wrong kind of show: reality
@@ -748,12 +751,12 @@ Red Bull What We Know: blocked topic: olympic
 Red River Gold: not clearly nature, space or history
 Reel Rock 20 Retrospective Film: not clearly nature, space or history
 Reform Zara: too short
-Reina & Valera: not clearly nature, space or history
 Relish Presents: blocked topic: chefs
 Remembering Clint Eastwood: An Entertainment Tonight Special: not clearly nature, space or history
 Remembering Dolly: A Rhinestone Life: not clearly nature, space or history
 Remembering Wes Craven: His Life, Legacy and Nightmares: wrong kind of show: horror
 Remembers…: wrong kind of show: talk
+Renoir & Love: blocked topic: biograph
 Renovation Rescue: wrong kind of show: reality
 Repo! This Movie: The Anatomy of a Cult: blocked topic: behind the scenes
 Rescue 911 (2026): wrong kind of show: reality
@@ -823,7 +826,7 @@ Seen on Safari: not clearly nature, space or history
 Sending Spree: too short
 Serious Play: wrong kind of show: comedy
 Setting the Tempo: blocked topic: basketball
-Señor Apache: blocked topic: singer
+Seyran Ateş: Sex, Revolution and Islam: not clearly nature, space or history
 Shaun Micallef's Origin Odyssey: blocked topic: comedians
 Shelby: maker not on the trusted list
 Shoal: maker not on the trusted list
@@ -837,13 +840,13 @@ Slava: Shooting with Music: wrong kind of show: music
 Smash & Grab: The Rebel Lens of Mike Jones: blocked topic: hilarious
 Snapped: wrong kind of show: crime
 Snared: too short
-Social Media Killed the Movie Star: blocked topic: hollywood
 Sock It to Me: The Legend of George Schlatter: wrong kind of show: comedy
 Sole Survivor: not clearly nature, space or history
 Somebody Knows Something: blocked topic: true crime
 Someone's Listening!: An interview with Hisayasu Satô: too short
 Sosa Undercover: wrong kind of show: reality
 Soul Patrol: maker not on the trusted list
+Spain with Michael Portillo: not a documentary
 Sparkle and Despair: too short
 Spectacle: Michael Jackson at the Super Bowl: wrong kind of show: music
 Spectrum is 20: The Death and Life of New Captain Scarlet: not clearly nature, space or history
@@ -855,7 +858,6 @@ Stage Stars: wrong kind of show: reality
 Star Trek: Legenden: not clearly nature, space or history
 Starry Night: not clearly nature, space or history
 Starship: maker not on the trusted list
-Static and Steel: wrong kind of show: music
 Station Hope: too short
 Steam Train Diaries: not clearly nature, space or history
 Still Flipping Out: wrong kind of show: reality
@@ -870,7 +872,9 @@ Stress Test: wrong kind of show: comedy
 Strip the Cosmos: season 5 of a long-running show
 Stupid Shoes: maker not on the trusted list
 Subaru Launch Control: blocked topic: behind the scenes
+Summer of JENNIE 2026: wrong kind of show: music
 Sunderland 'Til I Die: blocked topic: football
+Sunnyside: wrong kind of show: drama
 Super Nature: maker not on the trusted list
 Super Scam Me: not clearly nature, space or history
 Super/Natural: blocked topic: football
@@ -879,10 +883,9 @@ Surviving a Scandal: not clearly nature, space or history
 Surviving the London Nail Bombings: wrong kind of show: crime
 Swipe Right on the Devil: wrong kind of show: crime
 Sydney Harbour Cops: wrong kind of show: crime, reality
-THE WATCH: America’s Nuclear Mission: not clearly nature, space or history
 TIMBERLAKE: blocked topic: musician
 TYSON: not clearly nature, space or history
-Tadej Pogačar: Anatomy of a G.O.A.T.: not clearly nature, space or history
+Tahira: too short
 Taken: Natalee Holloway: blocked topic: true crime
 Taking Shape: too short
 Tampa: The Turning Point: not clearly nature, space or history
@@ -892,10 +895,10 @@ Technology Connections: wrong kind of show: talk
 Terrain: too short
 Terrell & T.O.: blocked topic: football
 Terror on Bondi Beach: wrong kind of show: crime
-Testing Testing Sandi Bachom: too short
 Texas Parks and Wildlife: season 16 of a long-running show
 The 510th: A Fighter Squadron in World War II: maker not on the trusted list
 The American Buffalo: wrong kind of show: crime
+The Americans: not clearly nature, space or history
 The Angry Video Game Nerd: wrong kind of show: comedy
 The Animal Sanctuary: maker not on the trusted list
 The Ascent of Man: not clearly nature, space or history
@@ -915,12 +918,13 @@ The Buffalo Miracle: too short
 The Case I Can't Forget: not clearly nature, space or history
 The Center Seat II: 60 Years of Star Trek: not clearly nature, space or history
 The Century of the Self: not clearly nature, space or history
+The Cinderella Nun: Sister Jean & A Basketball Fairytale: blocked topic: basketball
 The City of Las Vegas: maker not on the trusted list
 The Club That Conquered the Premier League: blocked topic: football
 The Curse of Oak Island: Drilling Down: blocked topic: oak island
 The Curse of Oak Island: wrong kind of show: reality
-The Daddy Issues of Ranbir Kapoor: too short
 The Dark Side of Porn: Does Snuff Exist?: not clearly nature, space or history
+The Death and Life of Martha Roth: too short
 The Decoder: wrong kind of show: crime
 The Derbyshire Auction House: wrong kind of show: reality
 The Detour with David Chang: blocked topic: influencers
@@ -947,9 +951,9 @@ The Fish Don't Care When It Rains: blocked topic: musician
 The Fit Bit Killer: not clearly nature, space or history
 The Five Treasures of the Snows: too short
 The Football Academy: wrong kind of show: reality
+The Fuck You Heroes: not clearly nature, space or history
 The Games That Made Us: not clearly nature, space or history
 The Ghost Candidate: blocked topic: election
-The Good Life: blocked topic: comedian
 The Gotti Files: not clearly nature, space or history
 The Great British Bake Off: Second Helpings: wrong kind of show: comedy, reality, talk
 The Great Celebrity Pottery Throw Down: wrong kind of show: reality
@@ -995,7 +999,6 @@ The Pervert's Guide to Utopias: not clearly nature, space or history
 The Pet Cemetery Murders: A Ghost Story: blocked topic: cold case
 The Piano: wrong kind of show: reality
 The Playboy Murders: wrong kind of show: crime
-The Plot to Kidnap Holly Willoughby: wrong kind of show: crime
 The Power of Nightmares: not clearly nature, space or history
 The Power of the Newspaper: Detroit in the 1960s: not clearly nature, space or history
 The Program: Texas Tech: blocked topic: football
@@ -1025,6 +1028,7 @@ The Space Race in Colour: maker not on the trusted list
 The Staircase: wrong kind of show: crime
 The State of Man: not clearly nature, space or history
 The Stories That Come To Us - A Conversation with Verlyn Flieger, PhD: not clearly nature, space or history
+The Story of Documentary Film: maker not on the trusted list
 The Story of VS Code | Official Documentary: not clearly nature, space or history
 The Story of Wilfred: not clearly nature, space or history
 The Suicide Squad: Is It Canon? The Official Podcast: not clearly nature, space or history
@@ -1047,6 +1051,7 @@ The Vietnam War: not clearly nature, space or history
 The Voice Still Carries: The Aimee Mann Story: wrong kind of show: music
 The War: wrong kind of show: crime
 The Watch Dealer: wrong kind of show: horror, romance
+The Watch: America's Nuclear Mission: not clearly nature, space or history
 The Watergate Caper: Richard Nixon and the Death of the American Dream: wrong kind of show: crime
 The Well: wrong kind of show: crime
 The Widower: 'Til Death Do Us Part: blocked topic: true crime
@@ -1064,8 +1069,8 @@ This Old House: wrong kind of show: reality
 Thomas Jefferson: blocked topic: biograph
 Through the Looking Glass: An Interview with Kôichi Imaizumi: too short
 Time Team: season 25 of a long-running show
+Time-lapse Japan, season 18: not clearly nature, space or history
 Tin Castle: not clearly nature, space or history
-To All the Books: not clearly nature, space or history
 Toni's Film Club: season 5 of a long-running show
 Top Gear: not clearly nature, space or history
 Top Guns: Inside the RAF: wrong kind of show: reality
@@ -1088,7 +1093,6 @@ Turning Point: Generation 9/11: not clearly nature, space or history
 Turning Point: The Bomb and the Cold War: not clearly nature, space or history
 Twist & Shoot: Mister Suzuki: not clearly nature, space or history
 Tyson Fury: wrong kind of show: drama
-UFOs and God: blocked topic: ufos
 UK Forensic Breakthroughs: wrong kind of show: crime
 UNTOLD: not clearly nature, space or history
 Uncanny: blocked topic: paranormal
@@ -1104,7 +1108,6 @@ Unmasking a Monster: Aileen Wuornos: wrong kind of show: crime
 Unreported World: wrong kind of show: news
 Unsolved Mysteries: wrong kind of show: drama
 Unsolved Universe: maker not on the trusted list
-Unspoken Bond: not clearly nature, space or history
 Unspun World with John Simpson: wrong kind of show: news, talk
 Untold Mr. T: I Pity the Fool: not clearly nature, space or history
 Untold Raygun: Breaking Badly: blocked topic: olympics
@@ -1121,7 +1124,6 @@ Wallis Simpson: blocked topic: biograph
 Warplane Workshop: wrong kind of show: reality
 Warren Miller's Days Off: not clearly nature, space or history
 Wartime Farm: wrong kind of show: reality
-Water Body: too short
 Wayward: How Women Changed Snowboarding: maker not on the trusted list
 We Are Birds: maker not on the trusted list
 We Belong: too short
@@ -1134,12 +1136,13 @@ Welcome to Earth: on the never list
 Welcome to the Family: The Murder of Dan Markel: wrong kind of show: crime
 What Can You Hear?: wrong kind of show: comedy, drama
 What Do You Wanna Talk About? With Cody Rhodes: wrong kind of show: reality, talk
+What Love Builds: wrong kind of show: music
 What Remains: too short
 Wheeler Dealers: World Tour: wrong kind of show: reality
 When a Witness Recants: not clearly nature, space or history
-When the Walls Came Down: wrong kind of show: music
 When the World Stands Still: blocked topic: football
 Whiddy: not clearly nature, space or history
+White House Christmas: not clearly nature, space or history
 Who Is Martin Mull?: wrong kind of show: comedy
 Who Killed Alex Odeh?: blocked topic: true crime
 Why Religion?: not clearly nature, space or history
@@ -1148,6 +1151,7 @@ Why...?: not clearly nature, space or history
 Wild Wild Country: wrong kind of show: crime
 Wilder: not clearly nature, space or history
 Winding Through: REVIVER 5: too short
+Windows of Time: wrong kind of show: music
 Windows on the World: 9/11's Forgotten Story: not clearly nature, space or history
 With Woman: not clearly nature, space or history
 Working Musician: Bach Plays the Berkshires: blocked topic: musician
@@ -1159,10 +1163,12 @@ Worst Ex Ever: wrong kind of show: crime
 WrestleHer: blocked topic: wrestling
 Yo (Love Is a Rebellious Bird): maker not on the trusted list
 You Can See Everything: blocked topic: intimate portrait
+You Don't Know My Name: not clearly nature, space or history
 You Had to Be There: How the Toronto Godspell Ignited the Comedy Revolution...: wrong kind of show: comedy
 Yuja: wrong kind of show: music
 Yves Saint Laurent: The Hamish Bowles Collection: too short
 Zindabad: not clearly nature, space or history
+a moment of reverence: too short
 fern.: not clearly nature, space or history
 my movie 2: not clearly nature, space or history
 my movie: not clearly nature, space or history
